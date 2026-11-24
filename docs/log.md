@@ -1,0 +1,35 @@
+# Log
+
+## Week of 2026-11-23
+
+- Repository layout, core package with NumPy adstock and Hill transforms,
+  experiment metadata helper.
+- Lock files for the core package and for the PyMC, NumPyro and Meridian
+  stacks, resolved with uv for all platforms. Smoke scripts for the three
+  stacks ran on Linux (CPU), Python 3.12.13: PyMC-Marketing 1.5.0 quickstart,
+  NumPyro 0.22.0, Meridian 2.2.1.
+- Literature table of 20 works in `docs/literature/`, with BibTeX for Zotero.
+  Rows marked "abstract" still need checking against the full text. The
+  PyMC-Marketing lift-test likelihood ignores the adstock time path of the
+  test.
+- First paper draft (Overleaf). Proofs drafted for every statement, to be
+  verified by hand; numerical checks in `tests/test_spectral.py`. Closed form
+  of the single-frequency criterion, independent of the effect size; unique
+  optimum at the lowest admissible frequency; exact 1/T correction of the
+  expected information; Chebyshev property of the Hill derivatives.
+
+## Week of 2026-11-24
+
+- Novelty check (`docs/notes/novelty.md`): the framework is classical in input
+  design for system identification; the MMM-specific results were not found.
+  Introduction and related work rewritten accordingly.
+- Interior closed-form optimum when the target is the carryover alone.
+- Finite-T calendars (`docs/methods/finite_calendars.md`): window and trend
+  bind, not seasonality; the optimal 104-week calendar is one slow cycle, and
+  with a cap of twice the mean it is on / off / on.
+- Workflow `Run experiment` (Actions tab): runs a script and commits
+  `results/` and `figures/` with a message typed at launch.
+- Removed internal step codes from file names and documents.
+- Price of information (`docs/methods/price_of_information.md`): closed-form
+  frontier with known response shape; with unknown shape, two-level calendars
+  fail and optimised multi-level calendars dominate.
