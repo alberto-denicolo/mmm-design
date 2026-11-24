@@ -1,0 +1,32 @@
+# Pseudo-Bayesian design: calendars that minimise the prior expectation of the
+# Cramer-Rao relative variance of the marginal ROAS.
+seed: 20261125
+n_weeks: 104
+tail_weeks: 60
+nuisance: {trend: true, n_fourier: 2}
+x_bar: 0.5
+revenue_per_week: 20.0
+noise_sd: 5.0
+spend_cap: 2.0
+
+# Priors on carryover alpha (Beta, by mean and sd), Hill shape s (log-normal,
+# by median and log-sd) and operating point a_bar / K (log-normal, same).
+priors:
+  tight:
+    alpha: {mean: 0.5, sd: 0.05}
+    shape: {median: 2.0, log_sd: 0.1}
+    ratio: {median: 1.0, log_sd: 0.1}
+  moderate:
+    alpha: {mean: 0.5, sd: 0.12}
+    shape: {median: 2.0, log_sd: 0.3}
+    ratio: {median: 1.0, log_sd: 0.35}
+  vague:
+    alpha: {mean: 0.5, sd: 0.2}
+    shape: {median: 2.0, log_sd: 0.6}
+    ratio: {median: 1.0, log_sd: 0.8}
+
+draws_design: 32          # fixed draws used inside the optimisation
+draws_evaluation: 400     # fresh draws used to score every calendar
+penalties: [0.0, 10.0]    # weight on the expected revenue loss
+restarts: 4
+iterations: 500
