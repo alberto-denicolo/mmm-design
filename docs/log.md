@@ -32,3 +32,11 @@
 - Tests: Hypothesis deadline disabled in `tests/conftest.py` after one
   unreproducible failure, most likely a timing deadline. 70 tests pass,
   including a stress run with 3000-5000 examples per property.
+- C2.2 (new version, finite T): `src/mmm_design/finite.py`,
+  `scripts/c22_finite_calendars.py`, notes in
+  `docs/methods/c22_finite_calendars.md`. Optimal 104-week calendar for the
+  long-run ROAS: one slow cycle across the window; with a 2 x mean cap, on /
+  off / on with about half the window dark. Window and trend bind, not
+  seasonality.
+- New workflow `Run experiment` (Actions tab): runs a script and commits
+  results/ and figures/ with a commit message typed at launch.

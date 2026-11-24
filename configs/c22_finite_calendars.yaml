@@ -1,0 +1,30 @@
+# C2.2: optimal spend calendars at finite T with nuisance regressors.
+seed: 20261124
+n_weeks: 104
+theta: 1.0                # the ROAS criterion does not depend on theta asymptotically
+alphas: [0.3, 0.5, 0.7, 0.9]
+
+# Nuisance sets: name -> (trend, number of yearly Fourier pairs)
+nuisance:
+  intercept: {trend: false, n_fourier: 0}
+  trend: {trend: true, n_fourier: 0}
+  trend_fourier2: {trend: true, n_fourier: 2}
+  trend_fourier4: {trend: true, n_fourier: 4}
+
+sinusoid_scan:
+  periods_min: 4
+  n_phases: 24
+
+generic_sphere:           # fixed spend variance, any shape
+  nuisance: trend_fourier2
+  restarts: 6
+  iterations: 2000
+
+onoff:                    # spend in {0, cap * mean}, so duty = 1 / cap
+  nuisance: trend_fourier2
+  caps: [2.0, 4.0]
+  min_flight_weeks: [1, 4]
+
+generic_box:              # 0 <= spend <= cap * mean, fixed budget
+  restarts: 4
+  iterations: 1500
