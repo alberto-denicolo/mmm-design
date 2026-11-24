@@ -1,0 +1,73 @@
+{
+  "created_utc": "2026-11-24T13:22:23+00:00",
+  "config": {
+    "seed": 20261124,
+    "n_weeks": 104,
+    "tail_weeks": 60,
+    "nuisance": {
+      "trend": true,
+      "n_fourier": 2
+    },
+    "channel": {
+      "alpha": 0.5,
+      "half_saturation": 1.0,
+      "shape": 2.0,
+      "revenue_per_week": 20.0
+    },
+    "noise_sd": 5.0,
+    "spend_cap": 2.0,
+    "operating_points": [
+      1.0,
+      0.4
+    ],
+    "families": {
+      "amplitudes": [
+        0.05,
+        0.1,
+        0.2,
+        0.3,
+        0.4,
+        0.5,
+        0.6,
+        0.7,
+        0.8,
+        0.9,
+        1.0
+      ],
+      "slow_period_weeks": 93,
+      "historical_ar": 0.7,
+      "historical_scale": [
+        0.1,
+        0.2,
+        0.3,
+        0.45,
+        0.6
+      ]
+    },
+    "optimised": {
+      "penalties": [
+        0.0,
+        1.0,
+        3.0,
+        10.0,
+        30.0,
+        100.0
+      ],
+      "restarts": 6,
+      "iterations": 800
+    },
+    "target_relative_sd": 0.15
+  },
+  "seed": 20261124,
+  "duration_seconds": 33.757,
+  "cpu_count": 2,
+  "python": "3.12.16",
+  "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.43",
+  "git_commit": "4c696768908a08c9ce8bb2f9fb128f22256407d6",
+  "packages": {
+    "mmm-design": "0.0.1",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "jax": "0.12.1"
+  }
+}
