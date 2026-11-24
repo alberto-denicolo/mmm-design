@@ -1,0 +1,68 @@
+{
+  "created_utc": "2026-11-24T13:16:43+00:00",
+  "config": {
+    "seed": 20261124,
+    "n_weeks": 104,
+    "theta": 1.0,
+    "alphas": [
+      0.3,
+      0.5,
+      0.7,
+      0.9
+    ],
+    "nuisance": {
+      "intercept": {
+        "trend": false,
+        "n_fourier": 0
+      },
+      "trend": {
+        "trend": true,
+        "n_fourier": 0
+      },
+      "trend_fourier2": {
+        "trend": true,
+        "n_fourier": 2
+      },
+      "trend_fourier4": {
+        "trend": true,
+        "n_fourier": 4
+      }
+    },
+    "sinusoid_scan": {
+      "periods_min": 4,
+      "n_phases": 24
+    },
+    "generic_sphere": {
+      "nuisance": "trend_fourier2",
+      "restarts": 6,
+      "iterations": 2000
+    },
+    "onoff": {
+      "nuisance": "trend_fourier2",
+      "caps": [
+        2.0,
+        4.0
+      ],
+      "min_flight_weeks": [
+        1,
+        4
+      ]
+    },
+    "generic_box": {
+      "restarts": 4,
+      "iterations": 1500
+    }
+  },
+  "seed": 20261124,
+  "duration_seconds": 26.143,
+  "cpu_count": 2,
+  "python": "3.12.16",
+  "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.43",
+  "git_commit": "b09213e66d763e50e64f0f7c194b003f6de9fe9c",
+  "packages": {
+    "mmm-design": "0.0.1",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "jax": "0.12.1"
+  }
+}
