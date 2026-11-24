@@ -21,6 +21,12 @@ on:
 permissions:
   contents: write
 
+# One run at a time: two runs started together would both try to push to
+# the same branch, and the second would be rejected.
+concurrency:
+  group: run-experiment-${{ github.ref }}
+  cancel-in-progress: false
+
 jobs:
   run:
     runs-on: ubuntu-latest
@@ -56,6 +62,9 @@ jobs:
             echo "Nothing changed."
           else
             git commit -m "$MESSAGE"
+            # The branch may have moved while the script ran (another run, a
+            # manual upload). Replay the results commit on top and push.
+            git pull --rebase
             git push
           fi
       - uses: actions/upload-artifact@v4
