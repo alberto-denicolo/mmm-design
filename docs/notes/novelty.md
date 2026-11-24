@@ -1,8 +1,8 @@
 # Novelty check
 
 Date: 2026-11-24. Scope: full check for the first paper (information and
-optimal spend calendars); first pass only for the paper on Bayesian design and
-calibration and for the paper on geo experiments. Sources: web search, arXiv,
+optimal spend calendars) and for the paper on Bayesian design and
+calibration; first pass only for the paper on geo experiments. Sources: web search, arXiv,
 publisher and repository pages. zbMATH Open and its API could not be reached
 from the research environment, and MathSciNet was not available, so textbooks
 of the 1970s-80s on input design were checked only through reference lists and
@@ -54,22 +54,35 @@ Theorem numbers refer to the current draft.
 - Fallback: if that result exists, the paper becomes one on multichannel
   information and the price of information with S-shaped response.
 
-## Paper 2: Bayesian design and calibration (first pass)
+## Paper 2: Bayesian design and calibration
 
-**Provisional decision: new, with one close neighbour.**
+**Decision: new as a whole; two planned parts must be repositioned.**
 
-- Luu (2026, MSc thesis, University of Helsinki): expected-information-gain
-  design of four weeks of spend for four channels on a PyMC MMM, synthetic
-  data, nested Monte Carlo, COBYLA. Finds extreme designs that need budget
-  caps; a retention-targeted design switches spend off for four weeks. Narrow
-  and numerical, but the closest prior work and must be cited.
-- Calibration: ROAS priors (Zhang et al. 2024), lift-test likelihoods
-  (PyMC-Marketing), structural estimation from geo-experiments (Heusch 2026),
-  model selection with experimental ROAS (Chen and Lim 2026). None designs the
-  experiment or studies lift-test duration; PyMC-Marketing states that its
-  lift-test likelihood ignores the adstock time path.
-- Not yet searched: large-scale SBC of MMM libraries; identifiability
-  diagnostics for MMMs.
+Second pass on 2026-11-24.
+
+- Bayesian design for MMMs: Luu (2026, MSc thesis, University of Helsinki),
+  expected-information-gain design of four weeks of spend for four channels on
+  a PyMC MMM, synthetic data, nested Monte Carlo, COBYLA. Narrow and numerical;
+  the closest prior work, to be cited. A practitioner report on sequential
+  decisions with MMMs mentions optimal design and expected information gain
+  (ResearchGate, not accessible from here; check before citing).
+- Lift-test duration: Meridian's CalibrationBuilder already turns experiment
+  results into ROI priors with spend, recency and duration adjustments, the
+  duration factor scaling estimates from experiments that do not capture the
+  full adstock effect. The planned study of bias against test length must
+  therefore compare with that adjustment and give the exact bias as a function
+  of length and carryover, not just show that the bias exists.
+- Identifiability diagnostic: Meridian has a post-model "channel calibration
+  score" (implausible ROI, high-variance ROI, potential bias) that recommends
+  which channels to calibrate. It is heuristic. The planned design-based index
+  (Cramér-Rao bound under the historical calendar against the optimal one)
+  must be compared with it.
+- Calibration of MMM software: vendor benchmarks compare recovery and run time
+  of PyMC-Marketing and Meridian (PyMC Labs blog); no simulation-based
+  calibration study across libraries was found.
+- Calibration with experiments: ROAS priors (Zhang et al. 2024), lift-test
+  likelihoods (PyMC-Marketing), structural estimation from geo-experiments
+  (Heusch 2026), model selection with experimental ROAS (Chen and Lim 2026).
 
 ## Paper 3: geo experiments (first pass)
 
