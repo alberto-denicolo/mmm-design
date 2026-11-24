@@ -16,3 +16,14 @@
   is minimised as omega -> 0+ (checked numerically for alpha in
   {0.3, 0.5, 0.7, 0.9}); the design problem needs a lower frequency bound or
   explicit trend and seasonality nuisance terms.
+- Started the C-I draft on Overleaf (article class for now). Status of each
+  statement is tagged in the draft; numerical checks live in
+  `tests/test_spectral.py` and run in CI.
+- Proposition (slow variation): proof strategy via Cauchy-Schwarz and
+  |H(omega)| <= H(0); infimum 1/V of the c-criterion not attained.
+- Conjecture (boundary): with omega >= omega_min the one-point design at
+  omega_min is c-optimal; equivalence-theorem inequality holds on a grid.
+- Conjecture (Hill): reduces to {1, sigma, sigma', z sigma'} being a Chebyshev
+  system; reduced determinant positive on all sampled ordered 4-tuples.
+- Novelty risk found: frequency-domain optimal input design (Mehra 1974,
+  survey Pronzato 2008) and least-costly experiments (Bombois et al. 2006).
