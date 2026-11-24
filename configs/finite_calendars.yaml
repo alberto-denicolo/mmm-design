@@ -1,4 +1,4 @@
-# C2.2: optimal spend calendars at finite T with nuisance regressors.
+# Optimal spend calendars at finite T with nuisance regressors.
 seed: 20261124
 n_weeks: 104
 theta: 1.0                # the ROAS criterion does not depend on theta asymptotically

@@ -8,7 +8,7 @@ on:
   workflow_dispatch:
     inputs:
       script:
-        description: "Script in scripts/, e.g. c22_finite_calendars.py"
+        description: "Script in scripts/, e.g. finite_calendars.py"
         required: true
       config:
         description: "Config in configs/ (empty = the script's default)"

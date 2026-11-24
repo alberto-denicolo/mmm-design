@@ -2,7 +2,7 @@
 
 Model: y_t = mu + theta * A_t(alpha) + eps_t, with geometric adstock A.
 A design is a finite measure on (0, pi]: frequencies and the spend variance
-placed at each. Notation follows the C-I draft (Section 2 and 4).
+placed at each. Notation follows the paper (Sections 2 and 4).
 """
 
 import numpy as np

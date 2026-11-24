@@ -1,8 +1,9 @@
-# C2.2 Finite-T calendars
+# Finite-T calendars
 
-Script: `scripts/c22_finite_calendars.py`, config
-`configs/c22_finite_calendars.yaml`, outputs in `results/c22/`,
-`figures/c22_*.pdf` and `figures/c22_table.tex`.
+Script: `scripts/finite_calendars.py`, config
+`configs/finite_calendars.yaml`, outputs in `results/finite_calendars/`,
+`figures/finite_period_scan.pdf`, `figures/finite_calendar_shapes.pdf` and
+`figures/finite_calendars_table.tex`.
 
 ## Setting
 
@@ -47,7 +48,7 @@ Four families of calendars:
 ## Caveats
 
 - Local design at known (alpha, theta); linear regime, so the revenue cost of
-  going dark is not counted yet (C2.4).
+  going dark is not counted here; see `docs/methods/price_of_information.md`.
 - The whole window is designed. In practice the window contains history that
   cannot be changed; designing only the last L weeks is the natural next case.
 - Gradient-based optima on the box are local; restarts from several families

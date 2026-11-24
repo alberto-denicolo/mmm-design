@@ -1,4 +1,4 @@
-"""Numerical checks behind the status tags of the C-I draft.
+"""Numerical checks behind the status tags of the paper draft.
 
 Each test names the statement it supports. Passing tests are numerical
 evidence, not proofs.

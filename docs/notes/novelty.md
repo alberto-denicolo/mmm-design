@@ -1,24 +1,25 @@
-# C0.3 Novelty check
+# Novelty check
 
-Date: 2026-11-24. Scope: full check for paper C-I; first pass only for C-II and
-C-III (to be completed before C3 and C4). Sources: Google Scholar-style web
-search, arXiv, publisher and repository pages. zbMATH Open and its API could
-not be reached from the research environment, and MathSciNet was not
-available, so textbooks of the 1970s-80s on input design were checked only
-through reference lists and excerpts. This is the main residual risk.
+Date: 2026-11-24. Scope: full check for the first paper (information and
+optimal spend calendars); first pass only for the paper on Bayesian design and
+calibration and for the paper on geo experiments. Sources: web search, arXiv,
+publisher and repository pages. zbMATH Open and its API could not be reached
+from the research environment, and MathSciNet was not available, so textbooks
+of the 1970s-80s on input design were checked only through reference lists and
+excerpts. This is the main residual risk.
 
-## C-I: information and optimal spend calendars
-
-Theorem numbers refer to draft v3 of the paper.
+## Paper 1: information and optimal spend calendars
 
 **Decision: partially known. Reposition, do not change the core.**
 
+Theorem numbers refer to the current draft.
+
 ### What is already known
 
-| Work | What it does | Relation to C-I |
+| Work | What it does | Relation to this paper |
 | --- | --- | --- |
 | Mehra (1974); Pronzato (2008); Bombois, Gevers, Hildebrand and Solari (2011) | Optimal input design for system identification, in the frequency domain; optimal inputs with finitely many sinusoids | Our design-measure formulation and the finite-support property are classical there |
-| Hjalmarsson (2009), Example on the static gain | FIR model without offset: a constant input estimates the static gain with variance independent of model order, "concealing" irrelevant dynamics | Ancestor of our slow-variation theorem; no intercept, no claim of optimality |
+| Hjalmarsson (2009), example on the static gain | FIR model without offset: a constant input estimates the static gain with variance independent of model order, "concealing" irrelevant dynamics | Ancestor of our slow-variation theorem; no intercept, no claim of optimality |
 | Bombois, Scorletti, Gevers, Van den Hof and Hildebrand (2006) | Least costly identification experiment: cheapest experiment, with cost measured by time or by performance degradation from the excitation, meeting an accuracy requirement | Dual of our price-of-information frontier; cost there is never negative |
 | González, Classens, Rojas, Oomen and Hjalmarsson (2025) | Closed-form single sinusoid for a continuous-time first-order system; optimal frequency 1/(sqrt(2) a) for the time constant; no offset | Same flavour of result for a different target |
 | Söderström and Stoica (1989) | Textbook problems on optimal input for gain estimation | Seen only in excerpt; must be checked in a library copy |
@@ -27,54 +28,50 @@ Theorem numbers refer to draft v3 of the paper.
 
 1. The target of an MMM, the long-run ROAS, equals the gain at frequency zero
    (`c = v(0)`), while the intercept removes frequency zero. Consequences:
-   infimum 1/V not attained (Theorem 12), unique optimum at the lowest
-   admissible frequency for any closed design region (Theorem 14).
+   infimum 1/V not attained, unique optimum at the lowest admissible frequency
+   for any closed design region.
 2. Closed form of the single-frequency criterion,
    `Psi = (D(omega) / ((1 - alpha)^2 cos(omega/2)))^2 / V`, independent of the
-   effect size (Theorem 11), and the efficiency loss factor it implies.
+   effect size, and the efficiency loss factor it implies.
 3. Exact 1/T correction of the expected information, lying entirely along the
-   ROAS direction (Theorem 4 (ii)).
+   ROAS direction.
 4. Chebyshev property of `{1, S, dS/dK, dS/ds}` for the Hill curve: four
-   distinct adstock levels always suffice (Theorem 8).
-5. The target dependence: for the carryover alone the optimum is interior,
-   in closed form (Proposition 16), the discrete-time analogue of
-   González et al.
-6. Media-specific constraints still to be done: non-negative spend, on/off
-   flights, Fourier seasonality as nuisance (C2.2), and an S-shaped response
-   in which variation can be free (C2.4).
+   distinct adstock levels always suffice.
+5. The target dependence: for the carryover alone the optimum is interior, in
+   closed form, the discrete-time analogue of González et al.
+6. Media-specific constraints: non-negative spend, on/off flights, trend and
+   Fourier seasonality as nuisance at finite T, and an S-shaped response in
+   which variation can be free.
 
-### Consequences for the plan
+### Consequences
 
-- Introduction and related work of C-I rewritten around the input-design
-  literature (done in draft v3).
-- The weight of the contribution moves to C2.2 and C2.4. In particular, the
-  hard frequency bound must be replaced by explicit nuisance regressors at
-  finite T; otherwise a referee from system identification will see the
-  result as a short exercise.
+- Introduction and related work rewritten around the input-design literature.
+- The weight of the contribution moves to finite-T calendars with explicit
+  nuisance terms and to the revenue cost of variation; otherwise a referee
+  from system identification will see the main result as a short exercise.
 - Before submission: check Söderström and Stoica and Goodwin and Payne (1977)
   in a library for a c-optimal static-gain result with offset.
-- Fallback (briefing): if that result exists, C-I becomes a paper on
-  multichannel information (C1.4, C2.3) and the price of information with
-  S-shaped response.
+- Fallback: if that result exists, the paper becomes one on multichannel
+  information and the price of information with S-shaped response.
 
-## C-II: Bayesian design and calibration (first pass)
+## Paper 2: Bayesian design and calibration (first pass)
 
 **Provisional decision: new, with one close neighbour.**
 
 - Luu (2026, MSc thesis, University of Helsinki): expected-information-gain
   design of four weeks of spend for four channels on a PyMC MMM, synthetic
   data, nested Monte Carlo, COBYLA. Finds extreme designs that need budget
-  caps; a retention-targeted design switches spend off for four weeks.
-  Narrow and numerical, but it is the closest prior work and must be cited.
+  caps; a retention-targeted design switches spend off for four weeks. Narrow
+  and numerical, but the closest prior work and must be cited.
 - Calibration: ROAS priors (Zhang et al. 2024), lift-test likelihoods
   (PyMC-Marketing), structural estimation from geo-experiments (Heusch 2026),
   model selection with experimental ROAS (Chen and Lim 2026). None designs the
   experiment or studies lift-test duration; PyMC-Marketing states that its
-  lift-test likelihood ignores the adstock time path (C3.4).
+  lift-test likelihood ignores the adstock time path.
 - Not yet searched: large-scale SBC of MMM libraries; identifiability
   diagnostics for MMMs.
 
-## C-III: geo experiments (first pass)
+## Paper 3: geo experiments (first pass)
 
 **Provisional decision: not yet decidable.**
 
@@ -85,7 +82,7 @@ Theorem numbers refer to draft v3 of the paper.
 - Switchback experiments with carryover (Bojinov, Simchi-Levi and Zhao):
   binary treatments, randomization inference.
 - Not yet searched: optimal allocation of experimental units under partial
-  pooling (hierarchical / multilevel optimal design), which is the core of C4.2.
+  pooling (hierarchical / multilevel optimal design).
 
 ## References
 
