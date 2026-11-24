@@ -33,3 +33,8 @@
 - Price of information (`docs/methods/price_of_information.md`): closed-form
   frontier with known response shape; with unknown shape, two-level calendars
   fail and optimised multi-level calendars dominate.
+- Several channels (`docs/methods/multichannel.md`): information from the
+  cross-spectral matrix of the spends; exact inflation 1 / (1 - rho^2) for
+  correlated channels with equal carryover; channels at one frequency are not
+  identified whatever the phases; jointly optimal calendars give each channel
+  its own frequency, the slowest to the largest carryover.
