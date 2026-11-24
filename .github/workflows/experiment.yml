@@ -1,0 +1,67 @@
+name: Run experiment
+
+# Runs one experiment script in the core environment and commits what it
+# writes to results/ and figures/ back to the branch, with the commit message
+# typed when the run is started. Start it from Actions -> Run experiment ->
+# Run workflow.
+on:
+  workflow_dispatch:
+    inputs:
+      script:
+        description: "Script in scripts/, e.g. c22_finite_calendars.py"
+        required: true
+      config:
+        description: "Config in configs/ (empty = the script's default)"
+        required: false
+        default: ""
+      commit_message:
+        description: "Commit message for the results"
+        required: true
+
+permissions:
+  contents: write
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+        with:
+          python-version: "3.12"
+      - name: Install locked core environment
+        run: |
+          uv venv
+          uv pip install -r requirements-lock.txt
+          uv pip install --no-deps -e .
+      - name: Run script
+        env:
+          SCRIPT: ${{ inputs.script }}
+          CONFIG: ${{ inputs.config }}
+        run: |
+          if [ -n "$CONFIG" ]; then
+            uv run --no-sync python "scripts/$SCRIPT" --config "configs/$CONFIG"
+          else
+            uv run --no-sync python "scripts/$SCRIPT"
+          fi
+      - name: Commit results and figures
+        env:
+          MESSAGE: ${{ inputs.commit_message }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add results figures
+          if git diff --cached --quiet; then
+            echo "Nothing changed."
+          else
+            git commit -m "$MESSAGE"
+            git push
+          fi
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: experiment-output
+          path: |
+            results/
+            figures/
