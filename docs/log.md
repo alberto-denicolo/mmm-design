@@ -38,3 +38,13 @@
   correlated channels with equal carryover; channels at one frequency are not
   identified whatever the phases; jointly optimal calendars give each channel
   its own frequency, the slowest to the largest carryover.
+- Second paper started. Novelty check completed for it
+  (`docs/notes/novelty.md`): Meridian already adjusts experiment priors for
+  test duration and scores channels for calibration, so those two parts are
+  repositioned.
+- Exact Fisher information of the Hill model moved to
+  `mmm_design.hill_model`, shared by the price-of-information and design
+  scripts (results unchanged).
+- Pseudo-Bayesian calendars (`docs/methods/pseudo_bayes_design.md`):
+  expected log relative variance of the marginal ROAS under three priors;
+  gains over the local design grow with prior vagueness, mostly in the tail.
