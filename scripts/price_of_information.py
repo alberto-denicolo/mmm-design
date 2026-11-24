@@ -36,6 +36,13 @@ from mmm_design.finite import (  # noqa: E402
     roas_variance_finite,
     score_columns,
 )
+from mmm_design.hill_model import (  # noqa: E402
+    adstock,
+    hill,
+    marginal_roas,
+    relative_variance,
+    revenue_loss,
+)
 from mmm_design.meta import Timer, load_config, write_meta  # noqa: E402
 from mmm_design.price import hill_derivatives  # noqa: E402
 
@@ -44,10 +51,6 @@ ROOT = Path(__file__).resolve().parents[1]
 
 SERIES = [("#2a78d6", "o"), ("#eb6834", "s"), ("#1baf7a", "^"), ("#eda100", "D")]
 INK, MUTED, GRID = "#1f1f1e", "#8a8984", "#e6e5e0"
-
-
-def hill_jax(a, half_sat, shape):
-    return 1.0 / (1.0 + (half_sat / a) ** shape)
 
 
 class Scenario:
@@ -62,9 +65,7 @@ class Scenario:
         self.shape = ch["shape"]
         self.a_bar = a_bar_over_k * self.half_sat
         self.x_bar = self.a_bar * (1.0 - self.alpha)
-        self.beta = ch["revenue_per_week"] / hill_jax(
-            self.a_bar, self.half_sat, self.shape
-        )
+        self.beta = ch["revenue_per_week"] / hill(self.a_bar, self.half_sat, self.shape)
         self.revenue = ch["revenue_per_week"]
         self.sigma = cfg["noise_sd"]
         self.cap = cfg["spend_cap"] * self.x_bar
@@ -80,36 +81,15 @@ class Scenario:
         _, s1, s2 = hill_derivatives(self.a_bar, self.half_sat, self.shape)
         self.slope, self.curvature = float(s1), float(s2)
 
-    def _adstock(self, x, alpha):
-        def step(carry, x_t):
-            carry = alpha * carry + x_t
-            return carry, carry
-
-        _, path = jax.lax.scan(step, self.x_bar / (1.0 - alpha), x)
-        return path
-
     def _marginal_roas(self, p):
-        beta, half_sat, shape, alpha = p
-        a_bar = self.x_bar / (1.0 - alpha)
-        slope = jax.grad(lambda a: hill_jax(a, half_sat, shape))(a_bar)
-        return beta * slope / (1.0 - alpha)
+        return marginal_roas(p, self.x_bar)
 
     def _rel_var(self, x):
-        def mean(p):
-            return p[0] * hill_jax(self._adstock(x, p[3]), p[1], p[2])
-
-        jac = jax.jacfwd(mean)(self.params)
-        jac = jac - self.q @ (self.q.T @ jac)
-        info = jac.T @ jac / self.sigma**2
-        return self.c @ jnp.linalg.solve(info, self.c) / self.g**2
+        return relative_variance(x, self.params, self.x_bar, self.q, self.sigma)
 
     def _loss(self, x):
         """Lost channel revenue per week of the window, as a fraction of revenue."""
-        full = jnp.concatenate([x, jnp.full(self.tail, self.x_bar)])
-        path = self._adstock(full, self.alpha)
-        s_bar = hill_jax(self.a_bar, self.half_sat, self.shape)
-        lost = self.beta * jnp.sum(s_bar - hill_jax(path, self.half_sat, self.shape))
-        return lost / self.n / self.revenue
+        return revenue_loss(x, self.params, self.x_bar, self.tail, self.revenue)
 
     def evaluate(self, x):
         x = jnp.asarray(x)
@@ -122,7 +102,7 @@ class Scenario:
         var = self.sigma**2 * roas_variance_finite(u, self.alpha, theta_m, nuisance)
         g_lin = theta_m / (1.0 - self.alpha)
         # stationary adstock variance of the calendar, Var(A) = sum |H|^2 dxi
-        a_dev = np.asarray(self._adstock(jnp.asarray(x), self.alpha)) - self.a_bar
+        a_dev = np.asarray(adstock(jnp.asarray(x), self.alpha, self.x_bar)) - self.a_bar
         loss = -0.5 * self.beta * self.curvature * np.mean(a_dev**2) / self.revenue
         return float(np.sqrt(var) / g_lin), float(loss)
 
