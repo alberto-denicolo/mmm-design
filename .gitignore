@@ -1,0 +1,18 @@
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.venv*/
+.pytest_cache/
+.ruff_cache/
+.hypothesis/
+.ipynb_checkpoints/
+.DS_Store
+Thumbs.db
+
+# Large or regenerable outputs; small CSVs and all .meta.json files are committed.
+results/**/*.nc
+results/**/*.zarr
+results/smoke/*.png
+mlruns/
