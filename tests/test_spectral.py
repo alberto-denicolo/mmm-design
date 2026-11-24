@@ -11,6 +11,7 @@ from hypothesis import strategies as st
 
 from mmm_design.spectral import (
     c_criterion,
+    design_information,
     equivalence_ratio,
     roas_gradient,
     sensitivity,
@@ -145,3 +146,126 @@ def test_hill_determinant_reduces_to_parameter_free_form(half_sat, shape):
     z = shape * np.log(a / half_sat)
     expected = (-shape / half_sat) * (1 / shape) * _reduced_det(z)
     np.testing.assert_allclose(full, expected, rtol=1e-6, atol=1e-14)
+
+
+# Checks added with the drafted proofs (Lemma rank, Theorems one-point,
+# boundary, spectral (ii), Lemma inflection).
+
+from mmm_design.spectral import information_at, one_point_criterion  # noqa: E402
+
+
+@given(alpha=alphas, theta=thetas, omega=st.floats(min_value=0.01, max_value=3.1))
+def test_information_determinant_formula(alpha, theta, omega):
+    d = 1 - 2 * alpha * np.cos(omega) + alpha**2
+    expected = theta**2 * np.sin(omega) ** 2 / d**4
+    np.testing.assert_allclose(
+        np.linalg.det(information_at(omega, alpha, theta)), expected, rtol=1e-7
+    )
+
+
+@given(alpha=alphas, theta=thetas, omega=st.floats(min_value=0.01, max_value=3.0))
+def test_one_point_closed_form(alpha, theta, omega):
+    direct = c_criterion([omega], [1.7], alpha, theta)
+    np.testing.assert_allclose(
+        direct, one_point_criterion(omega, alpha, mass=1.7), rtol=1e-7
+    )
+
+
+@given(alpha=alphas, theta=thetas, omega0=st.floats(min_value=0.02, max_value=3.0))
+def test_boundary_dual_vector(alpha, theta, omega0):
+    # M(omega0) u_bar = lambda c with u_bar = (1, (1 + alpha) / theta)
+    u_bar = np.array([1.0, (1 + alpha) / theta])
+    d = 1 - 2 * alpha * np.cos(omega0) + alpha**2
+    lam = (1 - alpha) ** 2 * (1 + np.cos(omega0)) / d**2
+    np.testing.assert_allclose(
+        information_at(omega0, alpha, theta) @ u_bar,
+        lam * roas_gradient(alpha, theta),
+        rtol=1e-9,
+    )
+
+
+@given(
+    alpha=alphas,
+    theta=thetas,
+    omega0=st.floats(min_value=0.05, max_value=2.5),
+    data=st.data(),
+)
+@settings(max_examples=200)
+def test_no_design_beats_the_boundary(alpha, theta, omega0, data):
+    k = data.draw(st.integers(min_value=1, max_value=5))
+    freqs = data.draw(
+        st.lists(st.floats(min_value=omega0, max_value=3.1), min_size=k, max_size=k)
+    )
+    raw = data.draw(
+        st.lists(st.floats(min_value=0.01, max_value=1.0), min_size=k, max_size=k)
+    )
+    weights = np.array(raw) / np.sum(raw)
+    best = one_point_criterion(omega0, alpha)
+    try:
+        value = c_criterion(freqs, weights, alpha, theta)
+    except np.linalg.LinAlgError:
+        return
+    assert value >= best * (1 - 1e-9)
+
+
+def test_finite_sample_correction_matches_leading_term():
+    # Theorem spectral (ii) for AR(1) spend: exact E[I_T / T] - Gamma versus
+    # -(2 pi f_x(0) / T) c c'; the difference must be O(1 / T^2).
+    alpha, theta, phi = 0.6, 1.5, 0.5
+    w = np.linspace(-np.pi, np.pi, 40001)
+    dw = w[1] - w[0]
+    f = 1 / (2 * np.pi) / np.abs(1 - phi * np.exp(-1j * w)) ** 2
+    v = sensitivity(w, alpha, theta).T
+
+    def gamma(h):
+        weights = np.exp(1j * h * w) * f * dw
+        return np.real(np.einsum("iw,jw,w->ij", v, v.conj(), weights))
+
+    c = roas_gradient(alpha, theta)
+    f0 = 1 / (2 * np.pi) / (1 - phi) ** 2
+    rel = []
+    for n in (104, 260):
+        lags = range(-n + 1, n)
+        var_bar = sum((1 - abs(h) / n) * gamma(h) for h in lags) / n
+        lead = (2 * np.pi * f0 / n) * np.outer(c, c)
+        rel.append(np.abs(var_bar - lead).max() / np.abs(lead).max())
+    # relative error of the leading term is O(1/T): small, and shrinking
+    # by about 104/260 between the two sample sizes
+    assert rel[0] < 0.1
+    assert rel[1] < 0.5 * rel[0]
+
+
+@pytest.mark.parametrize("shape", [0.7, 1.0, 1.5, 3.0])
+def test_hill_second_derivative_sign_changes_at_inflection(shape):
+    half_sat = 2.0
+    a = np.linspace(0.05, 10, 20001)
+    s_val = hill(a, half_sat, shape)
+    second = np.gradient(np.gradient(s_val, a), a)[5:-5]
+    a = a[5:-5]
+    if shape <= 1:
+        assert np.all(second < 1e-9)
+    else:
+        a_dagger = half_sat * ((shape - 1) / (shape + 1)) ** (1 / shape)
+        assert np.all(second[a < 0.95 * a_dagger] > 0)
+        assert np.all(second[a > 1.05 * a_dagger] < 0)
+
+
+@pytest.mark.parametrize("alpha", [0.1, 0.3, 0.5, 0.7, 0.9])
+def test_carryover_target_interior_optimum(alpha):
+    # Proposition alpha-target: closed form and location of the optimum
+    theta = 1.3
+    omegas = np.linspace(1e-3, np.pi - 1e-3, 4001)
+    var_alpha = np.array(
+        [
+            np.linalg.inv(design_information([w], [1.0], alpha, theta))[1, 1]
+            for w in omegas
+        ]
+    )
+    d = 1 - 2 * alpha * np.cos(omegas) + alpha**2
+    np.testing.assert_allclose(
+        var_alpha, d**3 / (theta**2 * np.sin(omegas) ** 2), rtol=1e-6
+    )
+    t_star = (np.sqrt((1 + alpha**2) ** 2 + 12 * alpha**2) - (1 + alpha**2)) / (
+        2 * alpha
+    )
+    assert abs(omegas[np.argmin(var_alpha)] - np.arccos(t_star)) < 2e-3

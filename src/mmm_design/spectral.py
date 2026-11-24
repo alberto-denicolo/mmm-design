@@ -65,3 +65,10 @@ def equivalence_ratio(design_frequencies, design_weights, omegas, alpha, theta):
     return np.array(
         [total * (u @ information_at(w, alpha, theta) @ u) / psi for w in omegas]
     )
+
+
+def one_point_criterion(omega, alpha, mass=1.0):
+    """Closed form of Psi(V delta_omega) (Theorem one-point); independent of theta."""
+    omega = np.asarray(omega, dtype=float)
+    d = 1.0 - 2.0 * alpha * np.cos(omega) + alpha**2
+    return (d / ((1.0 - alpha) ** 2 * np.cos(omega / 2))) ** 2 / mass
