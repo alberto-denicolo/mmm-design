@@ -1,0 +1,205 @@
+@techreport{jin2017bayesian,
+  author      = {Jin, Yuxue and Wang, Yueqing and Sun, Yunting and Chan, David and Koehler, Jim},
+  title       = {Bayesian Methods for Media Mix Modeling with Carryover and Shape Effects},
+  institution = {Google Inc.},
+  year        = {2017},
+  url         = {https://research.google/pubs/pub46001/},
+  annote      = {Result: Bayesian MMM with carryover and shape effects; ROAS/mROAS from posterior; priors strongly affect posterior and can bias estimates with small samples. Assumptions: national weekly data, exogenous media, parametric forms. Gap: no quantification of the spend variation needed to reduce prior dependence.}
+}
+
+@techreport{chan2017challenges,
+  author      = {Chan, David and Perry, Michael},
+  title       = {Challenges and Opportunities in Media Mix Modeling},
+  institution = {Google Inc.},
+  year        = {2017},
+  url         = {https://research.google/pubs/pub45998/},
+  annote      = {Result: catalogue of MMM challenges (limited data, correlated inputs, limited range, selection bias, model selection and uncertainty) and opportunities (priors, category and geo models, controls, graphical models, validation). Assumptions: qualitative discussion. Gap: no measure of the information carried by a spend history.}
+}
+
+@misc{dew2024broken,
+  author        = {Dew, Ryan and Padilla, Nicolas and Shchetkina, Anya},
+  title         = {Your {MMM} is Broken: Identification of Nonlinear and Time-varying Effects in Marketing Mix Models},
+  year          = {2024},
+  eprint        = {2408.07678},
+  archiveprefix = {arXiv},
+  url           = {https://arxiv.org/abs/2408.07678},
+  annote        = {Result: nonlinear and time-varying effects often not identifiable from standard MMM data, especially with autocorrelated inputs; recommends experiments that vary spend. Assumptions: observational MMM data, Bayesian nonparametric model. Gap: which experiments, of what shape and cost. Closest prior work: read in full for C0.3.}
+}
+
+@misc{runge2024packaging,
+  author        = {Runge, Julian and Skokan, Igor and Zhou, Gufeng and Pauwels, Koen},
+  title         = {Packaging Up Media Mix Modeling: An Introduction to {Robyn}'s Open-Source Approach},
+  year          = {2024},
+  eprint        = {2403.14674},
+  archiveprefix = {arXiv},
+  url           = {https://arxiv.org/abs/2403.14674},
+  annote        = {Result: Robyn's design (ridge, geometric/Weibull adstock, Hill, Prophet, Nevergrad over NRMSE, DECOMP.RSSD, MAPE.LIFT); recommends deliberately varying spend. Assumptions: additive national model, identification mainly via calibration. Gap: "enough variation" is not quantified.}
+}
+
+@misc{google2026meridian,
+  author       = {{Google Meridian Marketing Mix Modeling Team}},
+  title        = {Meridian: Model Specification},
+  year         = {2026},
+  howpublished = {Online documentation},
+  url          = {https://developers.google.com/meridian/docs/basics/model-spec},
+  note         = {Accessed 2026-11-24; software version 2.2.1},
+  annote       = {Result: geo-level hierarchical MMM with time knots, adstock over max lag L and Hill saturation; ROI/mROI/contribution reparameterizations. Assumptions: exogenous media given controls, independent Normal residuals. Gap: no identifiability diagnostic or spend design.}
+}
+
+@techreport{zhang2024calibration,
+  author      = {Zhang, Yingxiang and Wurm, Mike and Li, Eddie and Wakim, Alexander and Kelly, Joseph and Price, Brenda and Liu, Ying},
+  title       = {Media Mix Model Calibration With {Bayesian} Priors},
+  institution = {Google},
+  year        = {2024},
+  url         = {https://research.google/pubs/media-mix-model-calibration-with-bayesian-priors/},
+  annote      = {Result: ROAS as model parameter so that experiments enter as ROAS priors; reduces bias and uncertainty in simulation. Assumptions: Bayesian MMM, experiment summarized as a prior. Gap: required experiment precision and duration.}
+}
+
+@misc{pymclabs2026lift,
+  author       = {{PyMC Labs}},
+  title        = {Lift Test Calibration},
+  year         = {2026},
+  howpublished = {PyMC-Marketing documentation},
+  url          = {https://www.pymc-marketing.io/en/stable/notebooks/mmm/mmm_lift_test.html},
+  note         = {Accessed 2026-11-24},
+  annote       = {Result: lift tests as Normal likelihood terms on the saturation-curve difference between x and x + delta_x; help separate correlated channels near tested spend. Assumptions: static likelihood that ignores the adstock time path of the test. Gap: bias as a function of test length (C3.4).}
+}
+
+@misc{pymclabs2026roas,
+  author       = {{PyMC Labs}},
+  title        = {Mitigating Unobserved Confounders in {MMMs} with Lift Test Likelihoods},
+  year         = {2026},
+  howpublished = {PyMC-Marketing documentation},
+  url          = {https://www.pymc-marketing.io/en/stable/notebooks/mmm/mmm_roas.html},
+  note         = {Accessed 2026-11-24},
+  annote       = {Result: an unobserved confounder biases ROAS and misranks channels; four lift-test terms recover ROAS; better CRPS does not imply causal validity. Assumptions: simulated two-channel DGP. Gap: number and placement of tests needed.}
+}
+
+@techreport{sun2017geo,
+  author      = {Sun, Yunting and Wang, Yueqing and Jin, Yuxue and Chan, David and Koehler, Jim},
+  title       = {Geo-level {Bayesian} Hierarchical Media Mix Modeling},
+  institution = {Google Inc.},
+  year        = {2017},
+  url         = {https://research.google/pubs/geo-level-bayesian-hierarchical-media-mix-modeling/},
+  annote      = {Result: geo-level hierarchical MMM gives tighter intervals through more observations and spend variability; can reduce targeting bias. Assumptions: sub-national data, hierarchical pooling. Gap: how to allocate deliberate variation across regions (C-III).}
+}
+
+@techreport{vaver2011geo,
+  author      = {Vaver, Jon and Koehler, Jim},
+  title       = {Measuring Ad Effectiveness Using Geo Experiments},
+  institution = {Google Inc.},
+  year        = {2011},
+  url         = {https://research.google/pubs/pub38355/},
+  annote      = {Result: randomized geo experiments with geo-targeted ads; simple design and analysis. Assumptions: independent non-overlapping regions. Gap: carryover and saturation; integration into MMM.}
+}
+
+@techreport{vaver2012periodic,
+  author      = {Vaver, Jon and Koehler, Jim},
+  title       = {Periodic Measurement of Advertising Effectiveness Using Multiple-Test-Period Geo Experiments},
+  institution = {Google Inc.},
+  year        = {2012},
+  url         = {https://research.google/pubs/pub38356/},
+  annote      = {Result: rotating assignments across test periods gives sequential and pooled estimates with smaller intervals. Assumptions: repeated geo experiments. Gap: information about carryover from the rotation calendar.}
+}
+
+@techreport{kerman2017tbr,
+  author      = {Kerman, Jouni and Wang, Peng and Vaver, Jon},
+  title       = {Estimating Ad Effectiveness using Geo Experiments in a Time-Based Regression Framework},
+  institution = {Google, Inc.},
+  year        = {2017},
+  url         = {https://research.google/pubs/pub45950/},
+  annote      = {Result: time-based regression for geo experiments with few units; counterfactual series and cumulative causal effect. Assumptions: stable pre-period relation. Gap: adstock and diminishing returns.}
+}
+
+@misc{chen2018bias,
+  author        = {Chen, Aiyou and Chan, David and Perry, Mike and Jin, Yuxue and Sun, Yunting and Wang, Yueqing and Koehler, Jim},
+  title         = {Bias Correction For Paid Search In Media Mix Modeling},
+  year          = {2018},
+  eprint        = {1807.03292},
+  archiveprefix = {arXiv},
+  url           = {https://arxiv.org/abs/1807.03292},
+  annote        = {Result: back-door correction of paid-search selection bias in MMM. Assumptions: observable search query volume, causal diagram. Gap: spend design and residual bias.}
+}
+
+@article{lewis2015unfavorable,
+  author  = {Lewis, Randall A. and Rao, Justin M.},
+  title   = {The Unfavorable Economics of Measuring the Returns to Advertising},
+  journal = {The Quarterly Journal of Economics},
+  year    = {2015},
+  volume  = {130},
+  number  = {4},
+  pages   = {1941--1973},
+  doi     = {10.1093/qje/qjv023},
+  annote  = {Result: 25 large field experiments; median ROI confidence interval over 100 percentage points wide; selection bias cripples observational methods. Assumptions: individual-level RCTs, noisy outcomes. Gap: aggregate time-series designs.}
+}
+
+@article{mahajan1986pulsing,
+  author  = {Mahajan, Vijay and Muller, Eitan},
+  title   = {Advertising Pulsing Policies for Generating Awareness for New Products},
+  journal = {Marketing Science},
+  year    = {1986},
+  volume  = {5},
+  number  = {2},
+  pages   = {89--106},
+  doi     = {10.1287/mksc.5.2.89},
+  annote  = {Result: analytical comparison of pulsing and even policies on awareness. Assumptions: S-shaped response. Gap: learning value of pulsing.}
+}
+
+@article{feinberg1992pulsing,
+  author  = {Feinberg, Fred M.},
+  title   = {Pulsing Policies for Aggregate Advertising Models},
+  journal = {Marketing Science},
+  year    = {1992},
+  volume  = {11},
+  number  = {3},
+  pages   = {221--234},
+  doi     = {10.1287/mksc.11.3.221},
+  annote  = {Result: common models rule out finite-frequency pulsing; a relaxed class yields periodic pulsing optima. Assumptions: continuous-time aggregate models. Gap: estimation precision.}
+}
+
+@article{dube2005dynamics,
+  author  = {Dub{\'e}, Jean-Pierre and Hitsch, G{\"u}nter J. and Manchanda, Puneet},
+  title   = {An Empirical Model of Advertising Dynamics},
+  journal = {Quantitative Marketing and Economics},
+  year    = {2005},
+  volume  = {3},
+  number  = {2},
+  pages   = {107--144},
+  doi     = {10.1007/s11129-005-0334-2},
+  annote  = {Result: estimated threshold (S-like) effect; pulsing in equilibrium; moderate profit gains. Assumptions: Markov-perfect equilibrium. Gap: identification value of pulsing.}
+}
+
+@article{elfving1952optimum,
+  author  = {Elfving, Gustav},
+  title   = {Optimum Allocation in Linear Regression Theory},
+  journal = {The Annals of Mathematical Statistics},
+  year    = {1952},
+  volume  = {23},
+  number  = {2},
+  pages   = {255--262},
+  doi     = {10.1214/aoms/1177729442},
+  annote  = {Result: optimal allocation for one linear combination of two coefficients uses two sources. Assumptions: linear model, rank-one information per point. Gap: matrix-valued information per frequency.}
+}
+
+@book{pukelsheim2006optimal,
+  author    = {Pukelsheim, Friedrich},
+  title     = {Optimal Design of Experiments},
+  series    = {Classics in Applied Mathematics},
+  volume    = {50},
+  publisher = {SIAM},
+  address   = {Philadelphia},
+  year      = {2006},
+  isbn      = {978-0-89871-604-7},
+  note      = {Reprint of the 1993 Wiley edition},
+  annote    = {Result: approximate design theory; c-optimality, equivalence theorem, Bayes designs. Gap: MMM setting.}
+}
+
+@misc{talts2018sbc,
+  author        = {Talts, Sean and Betancourt, Michael and Simpson, Daniel and Vehtari, Aki and Gelman, Andrew},
+  title         = {Validating {Bayesian} Inference Algorithms with Simulation-Based Calibration},
+  year          = {2018},
+  eprint        = {1804.06788},
+  archiveprefix = {arXiv},
+  url           = {https://arxiv.org/abs/1804.06788},
+  annote        = {Result: simulation-based calibration procedure for validating posterior samplers. Gap: nothing MMM-specific; tool for C3.3.}
+}
