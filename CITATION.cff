@@ -1,0 +1,11 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+title: "mmm-design: information and optimal design for marketing mix models"
+type: software
+authors:
+  - family-names: "De Nicolò"
+    given-names: "Alberto"
+license: MIT
+version: 0.0.1
+date-released: "2026-11-23"
+repository-code: "https://github.com/alberto-denicolo/mmm-design"

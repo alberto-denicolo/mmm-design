@@ -1,0 +1,25 @@
+# Sampler settings for the environment smoke tests in scripts/env_smoke/.
+# They only check that each stack installs and samples, so the runs are short;
+# do not read anything into the posteriors.
+seed: 20261123
+
+pymc_marketing:
+  chains: 2
+  draws: 300
+  tune: 300
+  target_accept: 0.9
+
+numpyro:
+  n_weeks: 104
+  true_alpha: 0.6
+  true_theta: 2.0
+  noise_sd: 1.0
+  chains: 2
+  draws: 500
+  warmup: 500
+
+meridian:
+  n_chains: 2
+  n_adapt: 200
+  n_burnin: 100
+  n_keep: 200

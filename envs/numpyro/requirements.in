@@ -1,0 +1,6 @@
+# NumPyro on JAX (CPU). For a CUDA GPU on Linux replace jax with jax[cuda12].
+numpyro==0.22.0
+jax
+arviz
+scipy
+pyyaml

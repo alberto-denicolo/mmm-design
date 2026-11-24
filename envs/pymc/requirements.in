@@ -1,0 +1,5 @@
+# PyMC stack. PyMC-Marketing needs Python >= 3.12.
+pymc-marketing==1.5.0
+pymc>=6.0
+arviz>=1.2
+pyyaml

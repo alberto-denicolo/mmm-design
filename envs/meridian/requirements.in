@@ -1,0 +1,3 @@
+# Google Meridian (CPU). For a CUDA GPU on Linux use google-meridian[and-cuda].
+google-meridian==2.2.1
+pyyaml
