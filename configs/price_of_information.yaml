@@ -1,0 +1,31 @@
+# Revenue cost of spend variation versus precision of the marginal ROAS.
+seed: 20261124
+n_weeks: 104
+tail_weeks: 60            # weeks after the window counted for carryover revenue
+nuisance: {trend: true, n_fourier: 2}
+
+channel:
+  alpha: 0.5
+  half_saturation: 1.0
+  shape: 2.0
+  revenue_per_week: 20.0  # beta * S(a_bar) at the operating point
+noise_sd: 5.0
+spend_cap: 2.0            # weekly spend between 0 and cap x mean
+
+# Operating points a_bar / K: concave (1.0) and convex (0.4) part of the Hill curve
+operating_points: [1.0, 0.4]
+
+families:
+  amplitudes: [0.05, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 1.0]
+  slow_period_weeks: 93   # best single sinusoid for the long-run ROAS at T = 104
+  historical_ar: 0.7      # AR(1) coefficient of log spend for the reference calendar
+  historical_scale: [0.1, 0.2, 0.3, 0.45, 0.6]
+
+optimised:
+  penalties: [0.0, 1.0, 3.0, 10.0, 30.0, 100.0]
+  restarts: 6
+  iterations: 800
+
+# The abstract reports the revenue needed to reach this relative standard
+# deviation of the marginal ROAS.
+target_relative_sd: 0.15
