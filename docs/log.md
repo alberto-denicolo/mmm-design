@@ -59,3 +59,7 @@
   for nearly flat calendars).
 - Laplace against NUTS (`docs/methods/laplace_check.md`), in the numpyro
   environment; `Run experiment` now has an environment choice.
+- Calendars optimal for the Laplace criterion
+  (`docs/methods/bayes_optimal_calendars.md`), with the gradient through the
+  posterior mode by implicit differentiation. Clear gain over the
+  U1-optimal calendars only under the tight prior.

@@ -96,10 +96,12 @@ def make_summaries(prior, cfg, q):
         )
         return log_cr, log_post, eig, 0.5 * (log_prior_var - log_var_alpha)
 
-    def summaries(x, phis, keys):
+    def summaries(x, phis, keys, keep_draws=False):
         log_cr, log_post, eig, eig_alpha = (
             np.asarray(a) for a in per_draw(x, phis, keys)
         )
+        if keep_draws:
+            return {"U1": log_cr, "U2": log_post, "eig": eig}
         n = len(log_cr)
         return {
             "U1": float(log_cr.mean()),

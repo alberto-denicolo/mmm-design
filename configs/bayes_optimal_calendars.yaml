@@ -1,0 +1,9 @@
+# Calendars that minimise the Laplace preposterior criterion U2 directly,
+# compared on fresh draws with the calendars that minimise U1.
+seed: 20261203
+design_config: configs/bayes_design.yaml   # priors, model and evaluation sizes
+spend_cap: 2.0          # spend in [0, cap x mean], mean fixed
+priors: [tight, moderate, vague]
+draws_design: 128       # fixed prior draws and noise inside the optimisation
+restarts: 3             # the first starts from the U1-optimal calendar
+iterations: 300
