@@ -4,3 +4,6 @@ jax
 arviz
 scipy
 pyyaml
+# for the experiment scripts run in this environment
+pandas
+matplotlib
