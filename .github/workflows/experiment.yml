@@ -1,8 +1,9 @@
 name: Run experiment
 
-# Runs one experiment script in the core environment and commits what it
-# writes to results/ and figures/ back to the branch, with the commit message
-# typed when the run is started. Start it from Actions -> Run experiment ->
+# Runs one experiment script in the chosen environment (core, or one of the
+# inference stacks in envs/) and commits what it writes to results/ and
+# figures/ back to the branch, with the commit message typed when the run is
+# started. Start it from Actions -> Run experiment ->
 # Run workflow.
 on:
   workflow_dispatch:
@@ -17,6 +18,11 @@ on:
       commit_message:
         description: "Commit message for the results"
         required: true
+      env:
+        description: "Environment"
+        type: choice
+        options: [core, numpyro, pymc, meridian]
+        default: core
 
 permissions:
   contents: write
@@ -36,10 +42,16 @@ jobs:
       - uses: astral-sh/setup-uv@v6
         with:
           python-version: "3.12"
-      - name: Install locked core environment
+      - name: Install locked environment
+        env:
+          ENV_NAME: ${{ inputs.env }}
         run: |
           uv venv
-          uv pip install -r requirements-lock.txt
+          if [ "$ENV_NAME" = "core" ]; then
+            uv pip install -r requirements-lock.txt
+          else
+            uv pip install -r "envs/$ENV_NAME/requirements-lock.txt"
+          fi
           uv pip install --no-deps -e .
       - name: Run script
         env:
