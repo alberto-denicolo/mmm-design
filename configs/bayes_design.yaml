@@ -1,0 +1,45 @@
+# Fully Bayesian criteria for spend calendars: the preposterior expectation of
+# the log relative posterior variance of the marginal ROAS (Laplace) and the
+# expected information gain, compared with the Cramer-Rao criterion on the
+# same prior draws.
+seed: 20261201
+n_weeks: 104
+nuisance: {trend: true, n_fourier: 2}
+x_bar: 0.5
+noise_sd: 5.0
+calendars_from: results/pseudo_bayes_design/calendars.csv
+
+# Same priors as the pseudo-Bayesian study, plus a log-normal on the weekly
+# contribution c of the channel (median = revenue per week of that study).
+priors:
+  tight:
+    alpha: {mean: 0.5, sd: 0.05}
+    shape: {median: 2.0, log_sd: 0.1}
+    ratio: {median: 1.0, log_sd: 0.1}
+    contribution: {median: 20.0, log_sd: 0.1}
+  moderate:
+    alpha: {mean: 0.5, sd: 0.12}
+    shape: {median: 2.0, log_sd: 0.3}
+    ratio: {median: 1.0, log_sd: 0.35}
+    contribution: {median: 20.0, log_sd: 0.3}
+  vague:
+    alpha: {mean: 0.5, sd: 0.2}
+    shape: {median: 2.0, log_sd: 0.6}
+    ratio: {median: 1.0, log_sd: 0.8}
+    contribution: {median: 20.0, log_sd: 0.6}
+
+# Low-amplitude versions of some calendars: spend = mean + a (x - mean).
+shrunk_calendars: ["slow sinusoid", "pseudo-Bayes, vague, penalty 0"]
+amplitudes: [0.01, 0.05, 0.15, 0.4]
+
+outer_draws: 200          # prior draws per (calendar, prior)
+inner_draws: 64           # Laplace importance draws for the information gain
+
+# Bias of nested Monte Carlo against the inner sample size, on one calendar.
+bias_study:
+  calendar: slow sinusoid
+  prior: moderate
+  outer_draws: 400
+  prior_inner: [16, 64, 256, 1024, 4096]
+  laplace_inner: [4, 16, 64, 256]
+  reference_inner: 1024
