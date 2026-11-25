@@ -44,10 +44,14 @@ def relative_variance(x, params, x_bar, q, sigma):
 
     jac = jax.jacfwd(mean)(params)
     jac = jac - q @ (q.T @ jac)
-    info = jac.T @ jac / sigma**2
     grad = jax.grad(marginal_roas)(params, x_bar)
     g = marginal_roas(params, x_bar)
-    return grad @ jnp.linalg.solve(info, grad) / g**2
+    # With info = R'R / sigma^2 from the QR of the Jacobian, the quadratic form
+    # never builds J'J, whose condition number is the square of J's; near-flat
+    # calendars would otherwise give negative variances from rounding.
+    r = jnp.linalg.qr(jac, mode="r")
+    w = jax.scipy.linalg.solve_triangular(r.T, grad, lower=True)
+    return sigma**2 * (w @ w) / g**2
 
 
 def revenue_loss(x, params, x_bar, tail_weeks, revenue):
