@@ -133,3 +133,23 @@ def test_laplace_criterion_equals_its_limit_for_constant_spend():
     phi = jnp.array([0.4, np.log(2.5), np.log(0.7), np.log(25.0)])
     log_rel, _ = laplace_summaries(phi, jax.random.PRNGKey(5), x, X_BAR, q, 5.0, PRIOR)
     assert float(log_rel) == pytest.approx(float(laplace_limit(PRIOR, X_BAR)), abs=1e-8)
+
+
+def test_laplace_criterion_matches_summaries_and_finite_differences():
+    from mmm_design.bayes import laplace_criterion
+
+    q, x = basis(), calendar()
+    phi = jnp.array([0.2, np.log(1.8), np.log(0.9), np.log(21.0)])
+    key = jax.random.PRNGKey(6)
+    value = laplace_criterion(phi, key, x, X_BAR, q, 5.0, PRIOR)
+    expected, _ = laplace_summaries(phi, key, x, X_BAR, q, 5.0, PRIOR)
+    assert float(value) == pytest.approx(float(expected), abs=1e-8)
+
+    grad = jax.grad(laplace_criterion, argnums=2)(phi, key, x, X_BAR, q, 5.0, PRIOR)
+    direction = jnp.asarray(np.random.default_rng(7).normal(size=x.shape[0]))
+    h = 1e-5
+    fd = (
+        laplace_criterion(phi, key, x + h * direction, X_BAR, q, 5.0, PRIOR)
+        - laplace_criterion(phi, key, x - h * direction, X_BAR, q, 5.0, PRIOR)
+    ) / (2 * h)
+    assert float(grad @ direction) == pytest.approx(float(fd), rel=1e-4)

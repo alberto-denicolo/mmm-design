@@ -136,10 +136,13 @@ def laplace(phi0, y_resid, x, x_bar, q, sigma, prior, steps=40):
         return trials[jnp.argmin(values)], None
 
     phi_map, _ = jax.lax.scan(step, phi0, None, length=steps)
-    h = hess(phi_map)
+    return phi_map, _floor_eigenvalues(hess(phi_map))
+
+
+def _floor_eigenvalues(h):
     eig, vec = jnp.linalg.eigh(0.5 * (h + h.T))
     eig = jnp.maximum(eig, 1e-6 * eig[-1])
-    return phi_map, (vec * eig) @ vec.T
+    return (vec * eig) @ vec.T
 
 
 def laplace_summaries(phi_true, key, x, x_bar, q, sigma, prior):
@@ -152,6 +155,38 @@ def laplace_summaries(phi_true, key, x, x_bar, q, sigma, prior):
     log_rel_var = jnp.log(dg @ cov @ dg / g**2)
     log_var_alpha = jnp.log(cov[0, 0])
     return log_rel_var, log_var_alpha
+
+
+def laplace_criterion(phi_true, key, x, x_bar, q, sigma, prior):
+    """Log relative posterior variance of g_m, differentiable in the calendar.
+
+    The mode is found without gradients and then moved by one Newton step
+    computed with gradients. At a stationary point that step is zero in value,
+    and its derivative with respect to x is the implicit-function derivative
+    -H^{-1} d(grad)/dx of the mode, so the result has the right gradient
+    without differentiating through the Newton iterations.
+    """
+    y = simulate(key, phi_true, x, x_bar, q, sigma)
+    mode, _ = laplace(
+        phi_true,
+        jax.lax.stop_gradient(y),
+        jax.lax.stop_gradient(x),
+        x_bar,
+        q,
+        sigma,
+        prior,
+    )
+    mode = jax.lax.stop_gradient(mode)
+
+    def neg_log_post(phi):
+        return -(log_likelihood(phi, y, x, x_bar, q, sigma) + prior.log_density(phi))
+
+    h = _floor_eigenvalues(jax.hessian(neg_log_post)(mode))
+    phi = mode - jnp.linalg.solve(h, jax.grad(neg_log_post)(mode))
+    h = _floor_eigenvalues(jax.hessian(neg_log_post)(phi))
+    g = target(phi, x_bar)
+    dg = jax.grad(target)(phi, x_bar)
+    return jnp.log(dg @ jnp.linalg.solve(h, dg) / g**2)
 
 
 def prior_mode(prior):
