@@ -83,6 +83,16 @@ Second pass on 2026-11-24.
 - Calibration with experiments: ROAS priors (Zhang et al. 2024), lift-test
   likelihoods (PyMC-Marketing), structural estimation from geo-experiments
   (Heusch 2026), model selection with experimental ROAS (Chen and Lim 2026).
+- Computation of the expected information gain (added with the fully
+  Bayesian criterion): nested Monte Carlo (Ryan 2003), Laplace approximation
+  of the posterior (Long et al. 2013), Laplace-based importance sampling in the
+  inner loop (Beck et al. 2018), convergence of nested estimators (Rainforth
+  et al. 2018), nuisance parameters (Bartuska et al. 2025). All known; we use
+  them and do not claim them. The Student-t version of the Laplace proposal
+  and the Richardson step are routine. What we did not find: the
+  small-amplitude behaviour of the Cramér-Rao and Laplace criteria for a
+  saturating dynamic response, and the resulting reversals between the two
+  criteria; this is what the section claims.
 
 ## Paper 3: geo experiments (first pass)
 

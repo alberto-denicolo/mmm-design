@@ -48,3 +48,14 @@
 - Pseudo-Bayesian calendars (`docs/methods/pseudo_bayes_design.md`):
   expected log relative variance of the marginal ROAS under three priors;
   gains over the local design grow with prior vagueness, mostly in the tail.
+- Fully Bayesian criteria (`docs/methods/bayes_design.md`): Laplace
+  preposterior variance of the marginal ROAS and expected information gain by
+  nested Monte Carlo with Laplace-t importance sampling, on the calendars of
+  the pseudo-Bayesian study and shrunk versions of two of them. The two
+  criteria mostly agree; they part ways for weakly varying calendars, where
+  the Cramér-Rao criterion diverges and the Bayesian one stays bounded.
+- `relative_variance` in `mmm_design.hill_model` now goes through the QR
+  factor of the Jacobian (same values up to rounding, no negative variances
+  for nearly flat calendars).
+- Laplace against NUTS (`docs/methods/laplace_check.md`), in the numpyro
+  environment; `Run experiment` now has an environment choice.

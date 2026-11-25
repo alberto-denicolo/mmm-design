@@ -1,6 +1,6 @@
 # Literature table
 
-Twenty works, grouped by role in the project. For each: main result,
+Twenty-seven works, grouped by role in the project. For each: main result,
 assumptions, and what it does not quantify (the gap this project can fill).
 BibTeX keys match `docs/literature/refs.bib`.
 
@@ -46,13 +46,20 @@ re-checked against the full text before anything from them goes into a paper.
 | `feinberg1992pulsing` | Structural properties of common continuous-time models rule out finite-frequency pulsing; a relaxed class of models yields periodic pulsing optima. | Continuous-time aggregate response models. | Estimation precision; information value of a pulse frequency. | abstract |
 | `dube2005dynamics` | Structural model of advertising competition; estimates a threshold effect (qualitatively S-shaped) in a grocery category; pulsing arises in equilibrium and optimal policies give a moderate profit gain. | Markov-perfect equilibrium, estimated demand, calibrated costs. | Learning or identification value of pulsing. | abstract |
 
-## 5. Methods (C2, C3)
+## 5. Methods
 
 | Key | Main result | Assumptions | Does not quantify | Read |
 | --- | --- | --- | --- | --- |
 | `elfving1952optimum` | For estimating one linear combination of two regression coefficients, the optimal allocation uses only two sources; geometric characterization through what is now called the Elfving set. | Linear model, rank-one information per design point. | Matrix-valued information per point, as at a frequency ω where Re(v v*) has rank 2. | abstract |
 | `pukelsheim2006optimal` | Standard reference for approximate design theory: c-optimality (Ch. 2), information matrices, general equivalence theorem, Bayes designs (Ch. 11); the methods have been used for designs on the circle. | Approximate designs, concave criteria. | The MMM setting. | sections |
 | `talts2018sbc` | Simulation-based calibration: rank statistics of prior draws within posterior samples are uniform if the inference is correct; diagnoses bias and miscalibration of algorithms. | Exact prior and model simulable. | Nothing MMM-specific; we use it as a tool for calibration checks. | abstract |
+| `ryan2003estimating` | Double-loop (nested) Monte Carlo estimator of the expected information gain of a design. | Likelihood computable; prior simulable. | Bias and cost of the inner loop at small inner sample sizes. | reference list only |
+| `long2013fast` | Laplace approximation of the posterior inside the expected information gain, to avoid the inner loop. | Posterior close to Gaussian (small noise or much data). | Accuracy when the data barely move the prior. | abstract |
+| `beck2018fast` | Laplace-based importance sampling in the inner loop of nested Monte Carlo: far fewer inner draws, no underflow. | As above, but consistent for any proposal with heavy enough tails. | MMM models; Laplace accuracy against MCMC in a design setting. | abstract |
+| `rainforth2018nesting` | Convergence conditions and rates of nested Monte Carlo estimators; guidelines for Bayesian design. | General nested expectations. | Nothing MMM-specific. | abstract |
+| `bartuska2025laplace` | Expected information gain with nuisance parameters, by Laplace and Laplace importance sampling. | Nuisance parameters with a proper prior. | Linear nuisance with a flat prior, which integrates out exactly (our case). | first page |
+| `hoffman2014nuts` | NUTS: Hamiltonian Monte Carlo with automatically chosen path length and step-size adaptation. | Differentiable log density. | Tool only: reference posterior in the Laplace check. | abstract |
+| `phan2019numpyro` | NumPyro: Pyro's modelling interface on JAX, with an iterative NUTS compiled end to end. | JAX-traceable models. | Tool only. | abstract |
 
 ## Reading order suggested
 

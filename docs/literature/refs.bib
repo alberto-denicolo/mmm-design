@@ -335,3 +335,82 @@
   year      = {1989},
   annote    = {Contains a problem on optimal input design for gain estimation (Problem 4.8) and static-gain examples; seen only through a scanned excerpt, content to be checked in a library copy before citing.}
 }
+
+@article{ryan2003estimating,
+  author  = {Ryan, Kenneth J.},
+  title   = {Estimating Expected Information Gains for Experimental Designs with Application to the Random Fatigue-Limit Model},
+  journal = {Journal of Computational and Graphical Statistics},
+  year    = {2003},
+  volume  = {12},
+  number  = {3},
+  pages   = {585--603},
+  annote  = {Double-loop (nested) Monte Carlo estimator of the expected information gain. Bibliographic details from the reference list of beck2018fast; original not read.}
+}
+
+@article{long2013fast,
+  author  = {Long, Quan and Scavino, Marco and Tempone, Ra{\'u}l and Wang, Suojin},
+  title   = {Fast Estimation of Expected Information Gains for {B}ayesian Experimental Designs Based on {L}aplace Approximations},
+  journal = {Computer Methods in Applied Mechanics and Engineering},
+  year    = {2013},
+  volume  = {259},
+  pages   = {24--39},
+  doi     = {10.1016/j.cma.2013.02.017},
+  annote  = {Laplace approximation of the posterior inside the expected information gain. Abstract only.}
+}
+
+@article{beck2018fast,
+  author  = {Beck, Joakim and Dia, Ben Mansour and Espath, Luis F. R. and Long, Quan and Tempone, Ra{\'u}l},
+  title   = {Fast {B}ayesian Experimental Design: {L}aplace-Based Importance Sampling for the Expected Information Gain},
+  journal = {Computer Methods in Applied Mechanics and Engineering},
+  year    = {2018},
+  doi     = {10.1016/j.cma.2018.01.053},
+  eprint  = {1710.03500},
+  archiveprefix = {arXiv},
+  url     = {https://arxiv.org/abs/1710.03500},
+  annote  = {Laplace-based importance sampling in the inner loop of nested Monte Carlo for the expected information gain; avoids the large inner samples and underflow of plain double-loop Monte Carlo. Volume and pages to be added from the journal page.}
+}
+
+@inproceedings{rainforth2018nesting,
+  author    = {Rainforth, Tom and Cornish, Rob and Yang, Hongseok and Warrington, Andrew and Wood, Frank},
+  title     = {On Nesting {M}onte {C}arlo Estimators},
+  booktitle = {Proceedings of the 35th International Conference on Machine Learning},
+  series    = {Proceedings of Machine Learning Research},
+  volume    = {80},
+  pages     = {4267--4276},
+  year      = {2018},
+  url       = {https://proceedings.mlr.press/v80/rainforth18a.html},
+  annote    = {Convergence conditions and rates of nested Monte Carlo, pitfalls of naive nesting, application to Bayesian experimental design. Abstract only.}
+}
+
+@article{bartuska2025laplace,
+  author  = {Bartuska, Arved and Espath, Luis and Tempone, Ra{\'u}l},
+  title   = {{L}aplace-Based Strategies for {B}ayesian Optimal Experimental Design with Nuisance Uncertainty},
+  journal = {Statistics and Computing},
+  year    = {2025},
+  volume  = {35},
+  pages   = {12},
+  doi     = {10.1007/s11222-024-10544-z},
+  annote  = {Expected information gain with nuisance parameters: two inner integrals, Laplace and Laplace-importance-sampling estimators. Seen through the first page only; author list to be checked.}
+}
+
+@article{hoffman2014nuts,
+  author  = {Hoffman, Matthew D. and Gelman, Andrew},
+  title   = {The {No-U-Turn} Sampler: Adaptively Setting Path Lengths in {H}amiltonian {M}onte {C}arlo},
+  journal = {Journal of Machine Learning Research},
+  year    = {2014},
+  volume  = {15},
+  number  = {47},
+  pages   = {1593--1623},
+  url     = {https://jmlr.org/papers/v15/hoffman14a.html},
+  annote  = {NUTS, used as the reference posterior in the Laplace check.}
+}
+
+@misc{phan2019numpyro,
+  author        = {Phan, Du and Pradhan, Neeraj and Jankowiak, Martin},
+  title         = {Composable Effects for Flexible and Accelerated Probabilistic Programming in {NumPyro}},
+  year          = {2019},
+  eprint        = {1912.11554},
+  archiveprefix = {arXiv},
+  url           = {https://arxiv.org/abs/1912.11554},
+  annote        = {NumPyro; iterative NUTS compiled end to end with JAX. Also a NeurIPS 2019 workshop paper.}
+}
