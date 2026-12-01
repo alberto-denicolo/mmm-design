@@ -1,0 +1,16 @@
+# Simulation-based calibration checking of NUTS (NumPyro) on the model of the
+# design study, for several calendars and two priors. Run in the numpyro
+# environment, split into shards by the "Run sharded experiment" workflow.
+seed: 20261204
+design_config: configs/bayes_design.yaml          # model, priors, calendars
+extra_calendars_from: results/bayes_optimal_calendars/calendars.csv
+priors: [moderate, vague]
+calendars:
+  - slow sinusoid
+  - historical AR(1)
+  - pseudo-Bayes, vague, penalty 0
+  - Laplace-optimal, vague
+  - slow sinusoid, amplitude 0.05
+replications: 200
+nuts: {warmup: 500, samples: 500, chains: 2, target_accept: 0.95, max_tree_depth: 8}
+thinned_draws: 100        # posterior draws kept for ranking (ranks 0..100)
