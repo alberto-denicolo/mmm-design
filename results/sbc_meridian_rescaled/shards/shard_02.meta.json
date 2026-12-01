@@ -1,0 +1,46 @@
+{
+  "created_utc": "2026-12-01T17:54:45+00:00",
+  "config": {
+    "seed": 20261208,
+    "design_config": "configs/bayes_design.yaml",
+    "extra_calendars_from": "results/bayes_optimal_calendars/calendars.csv",
+    "calendars": [
+      "slow sinusoid"
+    ],
+    "replications": 200,
+    "data": {
+      "spend_mean": 100.0,
+      "impressions_per_spend": 10.0,
+      "kpi_mean": 1000.0,
+      "kpi_sd": 10.0
+    },
+    "rescale_kpi": true,
+    "sampler": {
+      "n_chains": 2,
+      "n_adapt": 500,
+      "n_burnin": 200,
+      "n_keep": 500
+    },
+    "thinned_draws": 100
+  },
+  "seed": 20261208,
+  "duration_seconds": 347.275,
+  "cpu_count": 2,
+  "python": "3.12.16",
+  "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.43",
+  "git_commit": "c7bd8d44f3cd453aef7f878195ef45ca39221af4",
+  "packages": {
+    "mmm-design": "0.0.1",
+    "numpy": "2.3.5",
+    "scipy": "1.18.1",
+    "jax": "0.12.1",
+    "arviz": "0.19.0",
+    "google-meridian": "2.2.1",
+    "tensorflow": "2.21.0"
+  },
+  "extra": {
+    "shard": 2,
+    "n_shards": 10,
+    "max_rank": 100
+  }
+}
