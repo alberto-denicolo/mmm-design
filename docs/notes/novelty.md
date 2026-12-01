@@ -79,7 +79,18 @@ Second pass on 2026-11-24.
   must be compared with it.
 - Calibration of MMM software: vendor benchmarks compare recovery and run time
   of PyMC-Marketing and Meridian (PyMC Labs blog); no simulation-based
-  calibration study across libraries was found.
+  calibration study across libraries was found. Searched again on 2026-11-25
+  ("simulation-based calibration marketing mix model PyMC-Marketing
+  Meridian"): only simulation case studies of calibration with lift tests
+  and parameter-recovery comparisons, no SBC. Methods we use and do not claim:
+  SBC (Talts et al.), the log-likelihood as test quantity (Modrák et al.
+  2023), simultaneous ECDF bands (Säilynoja et al. 2022).
+- Data-derived scaling: that a prior stated on scaled data depends on the
+  data is known in general (Gelman et al. 2008, on centred and scaled
+  inputs). Not found: a measurement of what the default scaling of
+  PyMC-Marketing and Meridian does to calibration (searched 2026-11-29,
+  "PyMC-Marketing target scaling priors depend on data FixedScaling"; only a
+  user discussion on per-channel scaling distorting contributions).
 - Calibration with experiments: ROAS priors (Zhang et al. 2024), lift-test
   likelihoods (PyMC-Marketing), structural estimation from geo-experiments
   (Heusch 2026), model selection with experimental ROAS (Chen and Lim 2026).

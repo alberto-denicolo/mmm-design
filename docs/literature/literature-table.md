@@ -1,6 +1,6 @@
 # Literature table
 
-Twenty-seven works, grouped by role in the project. For each: main result,
+Thirty-two works, grouped by role in the project. For each: main result,
 assumptions, and what it does not quantify (the gap this project can fill).
 BibTeX keys match `docs/literature/refs.bib`.
 
@@ -60,6 +60,11 @@ re-checked against the full text before anything from them goes into a paper.
 | `bartuska2025laplace` | Expected information gain with nuisance parameters, by Laplace and Laplace importance sampling. | Nuisance parameters with a proper prior. | Linear nuisance with a flat prior, which integrates out exactly (our case). | first page |
 | `hoffman2014nuts` | NUTS: Hamiltonian Monte Carlo with automatically chosen path length and step-size adaptation. | Differentiable log density. | Tool only: reference posterior in the Laplace check. | abstract |
 | `phan2019numpyro` | NumPyro: Pyro's modelling interface on JAX, with an iterative NUTS compiled end to end. | JAX-traceable models. | Tool only. | abstract |
+| `modrak2023sbc` | SBC with data-dependent test quantities; the log-likelihood of the data detects failures that parameter ranks cannot, such as a posterior equal to the prior. | As SBC. | Nothing MMM-specific. | abstract |
+| `sailynoja2022graphical` | Simultaneous ECDF confidence bands for discrete uniformity, by simulation or optimisation; a graphical test for SBC ranks. | Independent ranks. | Tool only. | abstract |
+| `dean2026pymcmarketing` | Software paper of PyMC-Marketing: MMMs with composable adstock and saturation, HSGP time-varying effects, lift tests in the likelihood. | Bayesian MMM in PyMC; data scaled before fitting. | Calibration of its computation; effect of the data-derived scaling on calibration. | abstract |
+| `sailynoja2026posterior` | Posterior SBC: parameters drawn from the posterior given the observed data, so that calibration is checked where it matters for that data set. | As SBC. | Nothing MMM-specific; candidate for checking the libraries on their example datasets. | abstract |
+| `gelman2008weakly` | Default weakly informative priors for regression; observes that a prior stated on centred and scaled inputs implicitly depends on the data and changes on the original scale as data arrive. | Logistic and other GLMs. | What data-derived scaling does to the calibration of MMM software (measured in this project). | abstract |
 
 ## Reading order suggested
 

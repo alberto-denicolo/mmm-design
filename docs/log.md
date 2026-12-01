@@ -78,3 +78,13 @@
   macro, test of the inflation formula, figure titles. `Run experiment`
   accepts several scripts so that one job regenerates a whole paper from one
   commit.
+- Simulation-based calibration of PyMC-Marketing and Meridian
+  (`docs/methods/sbc_libraries.md`): each library's model with its scale
+  fixed (checks the sampler) and its default pipeline with the scale
+  recomputed from the data (checks what the data-dependent prior does),
+  compared on the original scale. Local pilots: samplers near calibrated,
+  divergences driven by the calendar; default priors put almost no mass on
+  data that the default scaling leaves unchanged; the default pipeline biases
+  PyMC-Marketing's marginal effect of spend but not Meridian's ROI.
+- Calendars of the design study are loaded by `mmm_design.calendars`, shared
+  by every environment.
