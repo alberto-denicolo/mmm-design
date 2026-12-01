@@ -1,0 +1,23 @@
+# Simulation-based calibration checking of PyMC-Marketing's default model
+# (geometric adstock, logistic saturation, yearly Fourier terms, a trend
+# control, default priors), on the calendars of the design study. The target
+# scale is fixed and the simulated scaled target is fed to the model as is,
+# so the check is of the computation (PyMC's NUTS on this model). Run in the
+# pymc environment with the "Run sharded experiment" workflow.
+seed: 20261205
+design_config: configs/bayes_design.yaml          # calendars
+extra_calendars_from: results/bayes_optimal_calendars/calendars.csv
+calendars:
+  - slow sinusoid
+  - historical AR(1)
+  - pseudo-Bayes, vague, penalty 0
+  - Laplace-optimal, vague
+  - slow sinusoid, amplitude 0.05
+replications: 200
+target_scale: 1.0         # fixed scale of the target (see rescale_target)
+rescale_target: false     # true: recompute it from each data set, as fit() does
+model:
+  l_max: 12
+  yearly_seasonality: 2
+sampler: {draws: 500, tune: 500, chains: 2, target_accept: 0.9}
+thinned_draws: 100        # posterior draws kept for ranking (ranks 0..100)
