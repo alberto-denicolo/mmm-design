@@ -63,3 +63,18 @@
   (`docs/methods/bayes_optimal_calendars.md`), with the gradient through the
   posterior mode by implicit differentiation. Clear gain over the
   U1-optimal calendars only under the tight prior.
+- Simulation-based calibration (`docs/methods/sbc_numpyro.md`): library
+  `mmm_design.sbc`, NUTS on our own model for five calendars and two priors,
+  run as ten parallel jobs with the new "Run sharded experiment" workflow. A
+  local run with 40 replications per cell rejects 2 of 60 uniformity tests
+  (chance level); divergences concentrate on the low-amplitude calendar under
+  the vague prior.
+
+## Week of 2026-11-29
+
+- Price of information (first paper): interpolated loss at the target
+  precision, finer penalty grid, sensitivity of the historical calendar to its
+  random path (20 realisations), closed-form asymptotic sd inflation as a
+  macro, test of the inflation formula, figure titles. `Run experiment`
+  accepts several scripts so that one job regenerates a whole paper from one
+  commit.

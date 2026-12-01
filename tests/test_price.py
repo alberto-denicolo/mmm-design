@@ -70,3 +70,53 @@ def test_frontier_constant_is_loss_times_one_point_variance(alpha):
     )
     with pytest.raises(ValueError):
         frontier_constant(omega, alpha, beta, 0.1)
+
+
+def test_unknown_hill_shape_inflates_roas_variance_by_closed_form():
+    # Sinusoidal spend with periodic (infinite-past) adstock, intercept only,
+    # (beta, K, s, alpha) unknown at the half-saturation point: relative to the
+    # linear model with (theta, alpha) unknown, the Cramer-Rao variance of the
+    # long-run marginal ROAS is inflated by 1 + 9 (1 - alpha)^2 cos^2(w/2) / D(w)
+    # as the amplitude vanishes. a = 0.05 is close enough to the limit; much
+    # smaller amplitudes make the information matrix ill-conditioned.
+    jax = pytest.importorskip("jax")
+    jnp = jax.numpy
+    jax.config.update("jax_enable_x64", True)
+    from mmm_design.hill_model import hill as hill_jax
+
+    alpha, shape, half_sat, n, amp = 0.5, 2.0, 1.0, 104, 0.05
+    w = 2 * np.pi / n
+    t = jnp.arange(n)
+    x_bar = half_sat * (1 - alpha)
+
+    def adstock_periodic(al):
+        gain = 1 / (1 - al * jnp.exp(-1j * w))
+        return x_bar / (1 - al) + x_bar * amp * jnp.real(gain * jnp.exp(1j * w * t))
+
+    def roas_variance(mean, params, target):
+        jac = jax.jacfwd(mean)(params)
+        jac = jac - jac.mean(axis=0)  # intercept profiled out
+        grad = jax.grad(target)(params)
+        return float(grad @ jnp.linalg.solve(jac.T @ jac, grad))
+
+    beta = 20.0 / hill_jax(half_sat, half_sat, shape)
+    params = jnp.array([beta, half_sat, shape, alpha])
+
+    def roas_hill(p):
+        slope = jax.grad(lambda a: hill_jax(a, p[1], p[2]))(x_bar / (1 - p[3]))
+        return p[0] * slope / (1 - p[3])
+
+    v_hill = roas_variance(
+        lambda p: p[0] * hill_jax(adstock_periodic(p[3]), p[1], p[2]),
+        params,
+        roas_hill,
+    )
+    theta = float(roas_hill(params)) * (1 - alpha)
+    v_linear = roas_variance(
+        lambda p: p[0] * adstock_periodic(p[1]),
+        jnp.array([theta, alpha]),
+        lambda p: p[0] / (1 - p[1]),
+    )
+    d = 1 - 2 * alpha * np.cos(w) + alpha**2
+    expected = 1 + 9 * (1 - alpha) ** 2 * np.cos(w / 2) ** 2 / d
+    assert v_hill / v_linear == pytest.approx(expected, rel=0.01)

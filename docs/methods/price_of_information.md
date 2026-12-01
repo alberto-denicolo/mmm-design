@@ -56,5 +56,15 @@ with restarts.
   prior on `(K, s)`, which should reduce the penalty of the unknown shape.
 - Projected gradient with restarts finds local optima; the optimised frontier
   is an upper bound on the true one.
-- The target precision in `figures/price_numbers.tex` is read off a grid of
-  amplitudes and penalties, not interpolated.
+- The loss at the target precision in `figures/price_numbers.tex` is
+  interpolated: points of a family are ordered by loss and `log(rel_sd)` is
+  interpolated linearly in the loss between the two points that straddle the
+  target. On the grid of 11 penalties the optimised value falls between
+  penalties 100 and 50.
+- The historical calendar is one realisation of a random path. Twenty other
+  realisations (seeds `seed + 1` to `seed + 20`, at `a_bar = K` only) are in
+  `results/price_of_information/historical_seeds.csv`; 5 of 20 reach the
+  target, at losses between 6.7% and 7.5% (run of 2026-11-29).
+- Adding penalties changes how many random numbers are drawn before the
+  second operating point, so its historical calendar differs from runs with
+  the older 6-penalty grid.

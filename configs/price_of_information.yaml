@@ -20,9 +20,11 @@ families:
   slow_period_weeks: 93   # best single sinusoid for the long-run ROAS at T = 104
   historical_ar: 0.7      # AR(1) coefficient of log spend for the reference calendar
   historical_scale: [0.1, 0.2, 0.3, 0.45, 0.6]
+  historical_seeds: 20    # extra realisations of the AR(1) path, at a_bar / K = 1 only
 
 optimised:
-  penalties: [0.0, 1.0, 3.0, 10.0, 30.0, 100.0]
+  penalties: [0.0, 0.3, 1.0, 2.0, 3.0, 5.0, 10.0, 20.0, 30.0, 50.0, 100.0]
+  figure_penalty: 3.0     # optimised calendar shown in the calendars figure
   restarts: 6
   iterations: 800
 
