@@ -1,0 +1,21 @@
+# As sbc_meridian.yaml, but each simulated KPI is mapped back to original
+# units and passed to a new Meridian model as data, which standardises it with
+# its own mean and sd, as the default pipeline does. Shows that the pipeline
+# is not calibrated even when the sampler is. Meridian environment.
+seed: 20261208
+design_config: configs/bayes_design.yaml
+extra_calendars_from: results/bayes_optimal_calendars/calendars.csv
+calendars:
+  - slow sinusoid
+replications: 200
+data:
+  spend_mean: 100.0
+  impressions_per_spend: 10.0
+  kpi_mean: 1000.0
+  # Small, so that the KPI in original units stays positive (Meridian rejects
+  # negative revenue): the scaled KPI simulated under the default priors has
+  # an sd around 12 and reaches -46 in 1% of the draws.
+  kpi_sd: 10.0
+rescale_kpi: true
+sampler: {n_chains: 2, n_adapt: 500, n_burnin: 200, n_keep: 500}
+thinned_draws: 100

@@ -1,0 +1,24 @@
+# Simulation-based calibration checking of Meridian's national model with its
+# default priors (ROI parametrisation), one channel and five controls (trend
+# and two yearly Fourier pairs), on the calendars of the design study. The KPI
+# transformer is fixed and the simulated scaled KPI is fed to the sampler as
+# is, so the check is of the computation (Meridian's NUTS on this model). Run
+# in the meridian environment with the "Run sharded experiment" workflow.
+seed: 20261206
+design_config: configs/bayes_design.yaml          # calendars
+extra_calendars_from: results/bayes_optimal_calendars/calendars.csv
+calendars:
+  - slow sinusoid
+  - historical AR(1)
+  - pseudo-Bayes, vague, penalty 0
+  - Laplace-optimal, vague
+  - slow sinusoid, amplitude 0.05
+replications: 200
+data:
+  spend_mean: 100.0       # weekly spend at the mean of the calendar
+  impressions_per_spend: 10.0
+  kpi_mean: 1000.0        # fix the KPI transformer: mean and sd of the KPI
+  kpi_sd: 50.0
+rescale_kpi: false        # true: pass the KPI as data and let Meridian standardise it
+sampler: {n_chains: 2, n_adapt: 500, n_burnin: 200, n_keep: 500}
+thinned_draws: 100
