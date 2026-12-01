@@ -1,0 +1,40 @@
+{
+  "created_utc": "2026-12-01T17:22:57+00:00",
+  "config": {
+    "seed": 20261203,
+    "design_config": "configs/bayes_design.yaml",
+    "spend_cap": 2.0,
+    "priors": [
+      "tight",
+      "moderate",
+      "vague"
+    ],
+    "draws_design": 128,
+    "restarts": 3,
+    "iterations": 300
+  },
+  "seed": 20261203,
+  "duration_seconds": 462.019,
+  "cpu_count": 2,
+  "python": "3.12.16",
+  "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.43",
+  "git_commit": "6c59a2c01580428ad40de48ea6b1850efdb9b021",
+  "packages": {
+    "mmm-design": "0.0.1",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "jax": "0.12.1"
+  },
+  "extra": {
+    "winning_start": {
+      "tight": "random 2",
+      "moderate": "U1-optimal",
+      "vague": "random 2"
+    },
+    "in_sample_U2": {
+      "tight": -5.878292429026328,
+      "moderate": -5.302046354680935,
+      "vague": -4.284589182835615
+    }
+  }
+}
