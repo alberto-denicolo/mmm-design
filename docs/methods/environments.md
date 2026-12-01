@@ -73,3 +73,17 @@ lock file plus the package, runs the script and commits `results/` and
 `figures/`. Scripts that use NumPyro (for example `laplace_check.py`) must be
 run with `numpyro`; the numpyro environment includes pandas and matplotlib for
 this reason.
+
+## Long runs split into shards
+
+Actions -> Run sharded experiment runs a fit script as ten parallel jobs
+(`--shard 0..9 --n-shards 10`), each writing one file to the shards folder,
+then collects the files, runs the summary script in the core environment and
+commits `results/` and `figures/`. Every task carries its own seed, so the
+numbers do not depend on the number of shards.
+
+Both workflows commit through `.github/scripts/commit-results.sh`: if another
+run has pushed in the meantime, the results commit is replayed on top and the
+push retried, so several runs can be started together as long as they write
+different files. (A concurrency group would serialise them, but GitHub
+cancels every pending run but the latest in a group, which loses results.)
