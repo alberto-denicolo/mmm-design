@@ -1,0 +1,109 @@
+name: Run sharded experiment
+
+# Runs a long experiment as ten parallel jobs. The fit script is called with
+# --shard and --n-shards and writes one file per shard to the shards folder;
+# a final job collects the shards, runs the summary script in the core
+# environment and commits results/ and figures/ back to the branch.
+on:
+  workflow_dispatch:
+    inputs:
+      fit_script:
+        description: "Fit script in scripts/, e.g. sbc_numpyro.py"
+        required: true
+      config:
+        description: "Config in configs/ for the fit script"
+        required: true
+      env:
+        description: "Environment of the fit script"
+        type: choice
+        options: [numpyro, pymc, meridian, core]
+        default: numpyro
+      shards_dir:
+        description: "Folder the fit script writes its shards to"
+        required: true
+        default: results/sbc_numpyro/shards
+      summary_script:
+        description: "Summary script in scripts/, run with --shards <folder>"
+        required: true
+        default: sbc_summary.py
+      summary_args:
+        description: "Extra arguments for the summary script"
+        required: false
+        default: ""
+      commit_message:
+        description: "Commit message for the results"
+        required: true
+
+permissions:
+  contents: write
+
+jobs:
+  fit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+        with:
+          python-version: "3.12"
+      - name: Install locked environment
+        env:
+          ENV_NAME: ${{ inputs.env }}
+        run: |
+          uv venv
+          if [ "$ENV_NAME" = "core" ]; then
+            uv pip install -r requirements-lock.txt
+          else
+            uv pip install -r "envs/$ENV_NAME/requirements-lock.txt"
+          fi
+          uv pip install --no-deps -e .
+      - name: Run shard
+        env:
+          SCRIPT: ${{ inputs.fit_script }}
+          CONFIG: ${{ inputs.config }}
+          SHARDS_DIR: ${{ inputs.shards_dir }}
+          SHARD: ${{ matrix.shard }}
+        run: |
+          uv run --no-sync python "scripts/$SCRIPT" --config "configs/$CONFIG" \
+            --out "$SHARDS_DIR" --shard "$SHARD" --n-shards 10
+      - uses: actions/upload-artifact@v4
+        with:
+          name: shard-${{ matrix.shard }}
+          path: ${{ inputs.shards_dir }}
+
+  summarise:
+    needs: fit
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+        with:
+          python-version: "3.12"
+      - name: Install locked core environment
+        run: |
+          uv venv
+          uv pip install -r requirements-lock.txt
+          uv pip install --no-deps -e .
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: shard-*
+          merge-multiple: true
+          path: ${{ inputs.shards_dir }}
+      - name: Summarise
+        env:
+          SCRIPT: ${{ inputs.summary_script }}
+          SHARDS_DIR: ${{ inputs.shards_dir }}
+          ARGS: ${{ inputs.summary_args }}
+        run: |
+          # ARGS is split into words on purpose (several flags).
+          # shellcheck disable=SC2086
+          uv run --no-sync python "scripts/$SCRIPT" --shards "$SHARDS_DIR" $ARGS
+      - name: Commit results and figures
+        env:
+          MESSAGE: ${{ inputs.commit_message }}
+        run: bash .github/scripts/commit-results.sh "$MESSAGE"
