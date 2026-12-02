@@ -88,3 +88,9 @@
   PyMC-Marketing's marginal effect of spend but not Meridian's ROI.
 - Calendars of the design study are loaded by `mmm_design.calendars`, shared
   by every environment.
+- Coverage study (`docs/methods/coverage.md`): our model, PyMC-Marketing and
+  Meridian fitted with their defaults to the same data from the reference
+  model on a grid of true carryover and operating point; coverage, error and
+  posterior sd against the Cramér-Rao bound. A one-replication pilot points to
+  undercoverage of both libraries on the convex part of the curve, where their
+  default saturation curves cannot bend.

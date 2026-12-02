@@ -1,0 +1,32 @@
+# Coverage of posterior intervals for the long-run marginal ROAS when our own
+# model, PyMC-Marketing and Meridian are fitted to data from the reference
+# model, on a grid of true carryover and operating point. The same data sets
+# (same task index, same seed) go to every library. One fit script per
+# environment; run each with the "Run sharded experiment" workflow.
+seed: 20261210
+design_config: configs/bayes_design.yaml        # calendars, in units of the mean
+calendars:
+  - slow sinusoid
+  - historical AR(1)
+  - pseudo-Bayes, vague, penalty 0
+n_weeks: 104
+x_bar: 10.0               # mean weekly spend
+contribution: 20.0        # weekly channel revenue at the operating point
+shape: 2.0
+noise_sd: 5.0
+grid:
+  alpha: [0.3, 0.5, 0.7]
+  ratio: [0.5, 1.0, 2.0]  # operating point a_bar / K
+nuisance: {trend: true, n_fourier: 2}
+gamma: [100.0, 10.0, 4.0, 3.0, 2.0, 1.0]  # intercept, trend, cos1, sin1, cos2, sin2
+replications: 40
+
+numpyro:                  # our model, moderate prior, noise sd known
+  prior: moderate
+  nuts: {warmup: 500, samples: 500, chains: 2, target_accept: 0.95, max_tree_depth: 8}
+pymc_marketing:           # default model and priors, controls as in the data
+  l_max: 12
+  sampler: {draws: 500, tune: 500, chains: 2, target_accept: 0.9}
+meridian:                 # national model, default priors, controls as in the data
+  impressions_per_spend: 10.0
+  sampler: {n_chains: 2, n_adapt: 500, n_burnin: 200, n_keep: 500}
