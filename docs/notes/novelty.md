@@ -72,6 +72,18 @@ Second pass on 2026-11-24.
   full adstock effect. The planned study of bias against test length must
   therefore compare with that adjustment and give the exact bias as a function
   of length and carryover, not just show that the bias exists.
+  Done (`docs/methods/lift_tests.md`): Meridian's documented factor is the
+  share of a single pulse captured in D weeks; for a constant-spend test the
+  share is 1 - alpha^(c+1)(1 - alpha^D)/(D(1 - alpha)), whose shortfall
+  decays like 1/D. Searched on 2026-12-01 ("lift test duration carryover
+  adstock underestimation incrementality experiment"): practitioner
+  documentation only (PyMC-Marketing's static lift likelihood, CausalPy's
+  interrupted time series lift test), no closed form. Related empirical work:
+  Johnson, Lewis and Nubbemeyer (2017) measure carryover after 432 display
+  campaigns from post-campaign windows and find it small for the median
+  campaign, with many campaigns that the geometric model does not fit; this
+  limits how far the geometric capture fraction can be trusted for online
+  display.
 - Identifiability diagnostic: Meridian has a post-model "channel calibration
   score" (implausible ROI, high-variance ROI, potential bias) that recommends
   which channels to calibrate. It is heuristic. The planned design-based index

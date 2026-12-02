@@ -1,0 +1,25 @@
+# Lift tests against demand-driven spend, in the linear regime of the
+# reference model: how much of the bias of the MMM estimate of the long-run
+# ROAS a lift test removes, as a function of its length, with and without a
+# correction for the carryover that falls outside the test window.
+seed: 20261211
+n_weeks: 104
+x_bar: 10.0
+roas: 2.0                 # true long-run ROAS g = theta / (1 - alpha)
+alphas: [0.3, 0.5, 0.7]
+noise_sd: 5.0
+nuisance: {trend: true, n_fourier: 2}
+gamma: [100.0, 10.0, 4.0, 3.0, 2.0, 1.0]
+demand: {sd: 5.0, ar: 0.7}            # unobserved demand shock, AR(1), enters sales
+spend:                                # x = x_bar + planned + response * demand
+  planned_sd: 2.0
+  planned_ar: 0.7
+  responses: [0.3, -0.3]             # pro-cyclical and counter-cyclical budgets
+alpha_grid: 397                       # profile least squares over alpha in (0, 1)
+replications: 4000
+lift:
+  extra_spend: 5.0                    # extra weekly spend during the test
+  weekly_sd: 5.0                      # noise of the measured lift, per week
+  durations: [1, 2, 3, 4, 5, 6, 8, 10, 12, 16]
+  cooldown: 0
+meridian: {alpha: 0.5, max_lag: 8}    # Meridian's default duration adjustment

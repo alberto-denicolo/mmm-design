@@ -94,3 +94,9 @@
   posterior sd against the Cramér-Rao bound. A one-replication pilot points to
   undercoverage of both libraries on the convex part of the curve, where their
   default saturation curves cannot bend.
+- Lift tests against demand-driven spend (`docs/methods/lift_tests.md`):
+  closed-form share of a constant-spend lift test's effect that falls inside
+  its window (`mmm_design.lift`), compared with Meridian's default duration
+  adjustment, which uses the share of a single pulse and under-corrects
+  sustained tests; Monte Carlo of the residual bias of an MMM combined with a
+  lift test, against test length, for pro- and counter-cyclical budgets.

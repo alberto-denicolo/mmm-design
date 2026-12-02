@@ -1,6 +1,6 @@
 # Literature table
 
-Thirty-two works, grouped by role in the project. For each: main result,
+Thirty-three works, grouped by role in the project. For each: main result,
 assumptions, and what it does not quantify (the gap this project can fill).
 BibTeX keys match `docs/literature/refs.bib`.
 
@@ -37,6 +37,7 @@ re-checked against the full text before anything from them goes into a paper.
 | --- | --- | --- | --- | --- |
 | `chen2018bias` | Selection bias of paid search in MMM, analysed with causal diagrams; bias correction derived from the back-door criterion, with simulations and a case study. | Search query volume observable as a control; DAG of the search environment. | Spend-calendar design; residual bias after calibration. | abstract |
 | `lewis2015unfavorable` | Twenty-five large digital ad experiments: returns to advertising are hard to measure, with median ROI confidence intervals over 100 percentage points wide; selection bias cripples observational methods. | Individual-level RCTs; very noisy outcomes. | Aggregate time-series designs; the information-theoretic version of the same point is computed in this project. | abstract |
+| `johnson2017carryover` | 432 online display experiments: carryover measured from cumulative lift up to 28 days after each campaign is modest on average and near zero for the median campaign; many campaigns show post-campaign trends that geometric (ad stock) decay cannot fit. | Randomised display campaigns with large samples; daily outcomes; carryover read off post-campaign windows. | How lift tests of a given length bias the calibration of an MMM; the capture fraction of a sustained test. | abstract |
 
 ## 4. Pulsing and flighting
 
