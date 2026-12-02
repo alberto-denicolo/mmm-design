@@ -68,6 +68,10 @@ jobs:
           SHARDS_DIR: ${{ inputs.shards_dir }}
           SHARD: ${{ matrix.shard }}
         run: |
+          # Inputs pasted from elsewhere can carry stray tabs or spaces.
+          SCRIPT="${SCRIPT//[[:space:]]/}"
+          CONFIG="${CONFIG//[[:space:]]/}"
+          SHARDS_DIR="${SHARDS_DIR//[[:space:]]/}"
           uv run --no-sync python "scripts/$SCRIPT" --config "configs/$CONFIG" \
             --out "$SHARDS_DIR" --shard "$SHARD" --n-shards 10
       - uses: actions/upload-artifact@v4
@@ -100,6 +104,8 @@ jobs:
           SHARDS_DIR: ${{ inputs.shards_dir }}
           ARGS: ${{ inputs.summary_args }}
         run: |
+          SCRIPT="${SCRIPT//[[:space:]]/}"
+          SHARDS_DIR="${SHARDS_DIR//[[:space:]]/}"
           # ARGS is split into words on purpose (several flags).
           # shellcheck disable=SC2086
           uv run --no-sync python "scripts/$SCRIPT" --shards "$SHARDS_DIR" $ARGS

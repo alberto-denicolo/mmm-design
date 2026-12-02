@@ -1,0 +1,72 @@
+name: Summarise shards of an earlier run
+
+# Reruns only the summary of a sharded experiment, from the shard artifacts
+# of an earlier run of "Run sharded experiment" (kept by GitHub for 90 days).
+# Use it when the fit jobs succeeded and the summary failed.
+on:
+  workflow_dispatch:
+    inputs:
+      run_id:
+        description: "Number at the end of the earlier run's URL (.../actions/runs/<number>)"
+        required: true
+      shards_dir:
+        description: "Shards folder of the earlier run"
+        required: true
+      summary_script:
+        description: "Summary script in scripts/"
+        required: true
+      summary_args:
+        description: "Extra arguments for the summary script"
+        required: false
+        default: ""
+      commit_message:
+        description: "Commit message for the results"
+        required: true
+
+permissions:
+  contents: write
+  actions: read
+
+jobs:
+  summarise:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+        with:
+          python-version: "3.12"
+      - name: Install locked core environment
+        run: |
+          uv venv
+          uv pip install -r requirements-lock.txt
+          uv pip install --no-deps -e .
+      - name: Clean inputs
+        id: clean
+        env:
+          RUN_ID: ${{ inputs.run_id }}
+          SHARDS_DIR: ${{ inputs.shards_dir }}
+        run: |
+          echo "run_id=${RUN_ID//[[:space:]]/}" >> "$GITHUB_OUTPUT"
+          echo "shards_dir=${SHARDS_DIR//[[:space:]]/}" >> "$GITHUB_OUTPUT"
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: shard-*
+          merge-multiple: true
+          path: ${{ steps.clean.outputs.shards_dir }}
+          run-id: ${{ steps.clean.outputs.run_id }}
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+      - name: Summarise
+        env:
+          SCRIPT: ${{ inputs.summary_script }}
+          SHARDS_DIR: ${{ steps.clean.outputs.shards_dir }}
+          ARGS: ${{ inputs.summary_args }}
+        run: |
+          SCRIPT="${SCRIPT//[[:space:]]/}"
+          # ARGS is split into words on purpose (several flags).
+          # shellcheck disable=SC2086
+          uv run --no-sync python "scripts/$SCRIPT" --shards "$SHARDS_DIR" $ARGS
+      - name: Commit results and figures
+        env:
+          MESSAGE: ${{ inputs.commit_message }}
+        run: bash .github/scripts/commit-results.sh "$MESSAGE"
