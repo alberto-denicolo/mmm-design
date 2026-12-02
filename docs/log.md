@@ -100,3 +100,9 @@
   adjustment, which uses the share of a single pulse and under-corrects
   sustained tests; Monte Carlo of the residual bias of an MMM combined with a
   lift test, against test length, for pro- and counter-cyclical budgets.
+- Identifiability index (`docs/methods/identifiability_index.md`): inverse
+  pseudo-Bayesian c-efficiency of each channel's spend history against the
+  best calendar with the same budget and range, in the multichannel Hill
+  model; free of effect sizes and noise. Computed on the example datasets of
+  PyMC-Marketing, Robyn and Meridian (copied to `data/external/`), and
+  compared with Meridian's channel calibration score on the same data.

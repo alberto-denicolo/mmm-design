@@ -89,6 +89,22 @@ Second pass on 2026-11-24.
   which channels to calibrate. It is heuristic. The planned design-based index
   (Cramér-Rao bound under the historical calendar against the optimal one)
   must be compared with it.
+  Done (`docs/methods/identifiability_index.md`). The index is the inverse of
+  a pseudo-Bayesian c-efficiency of the historical calendar, a standard notion
+  of optimal design (Pukelsheim 2006): what is new is its use on MMM spend
+  histories, the scale invariance that makes it free of effect sizes and
+  noise, and the comparison with Meridian's score. Reading Meridian 2.2.1's
+  source (`meridian/analysis/review/checks.py`): the high-variance check
+  multiplies the posterior-to-prior width ratio by the channel's spend share,
+  so a channel with a quarter of the budget fails only if its posterior is
+  four times wider than the prior. Searched on 2026-12-01 ("marketing mix
+  model identifiability diagnostic spend variation Fisher information design
+  efficiency historical data"): no Fisher-information or design-efficiency
+  diagnostic for MMM histories. Closest: a Towards Data Science article
+  (R. O'Sullivan, 2026-10-07, "How Wrong Is Your Marketing Mix Model?") that,
+  from its summary, tests whether changing when one spends rather than how
+  much recovers information missing from the history; the page could not be
+  fetched from here, so it is not cited and must be read before submission.
 - Calibration of MMM software: vendor benchmarks compare recovery and run time
   of PyMC-Marketing and Meridian (PyMC Labs blog); no simulation-based
   calibration study across libraries was found. Searched again on 2026-11-25
