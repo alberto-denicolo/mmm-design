@@ -1,0 +1,117 @@
+{
+  "created_utc": "2026-12-02T13:33:08+00:00",
+  "config": {
+    "seed": 20261202,
+    "nuisance": {
+      "trend": true,
+      "n_fourier": 2
+    },
+    "spend_cap_min": 2.0,
+    "datasets": {
+      "pymc_marketing": {
+        "file": "data/external/pymc_marketing/mmm_example.csv",
+        "label": "PyMC-Marketing",
+        "kpi": "y",
+        "channels": {
+          "x1": "x1",
+          "x2": "x2"
+        },
+        "controls": [
+          "event_1",
+          "event_2"
+        ]
+      },
+      "robyn": {
+        "file": "data/external/robyn/dt_simulated_weekly.csv",
+        "label": "Robyn",
+        "kpi": "revenue",
+        "channels": {
+          "tv_S": "TV",
+          "ooh_S": "OOH",
+          "print_S": "print",
+          "facebook_S": "Facebook",
+          "search_S": "search"
+        },
+        "controls": [
+          "competitor_sales_B",
+          "newsletter"
+        ],
+        "event_column": "events"
+      },
+      "meridian": {
+        "file": "data/external/meridian/national_media.csv",
+        "label": "Meridian",
+        "kpi": "conversions",
+        "revenue_per_kpi": "revenue_per_conversion",
+        "channels": {
+          "Channel0_spend": "channel 0",
+          "Channel1_spend": "channel 1",
+          "Channel2_spend": "channel 2",
+          "Channel3_spend": "channel 3"
+        },
+        "controls": [
+          "competitor_activity_score_control",
+          "sentiment_score_control"
+        ]
+      }
+    },
+    "priors": {
+      "moderate": {
+        "alpha": {
+          "mean": 0.5,
+          "sd": 0.12
+        },
+        "shape": {
+          "median": 2.0,
+          "log_sd": 0.3
+        },
+        "ratio": {
+          "median": 1.0,
+          "log_sd": 0.35
+        }
+      },
+      "vague": {
+        "alpha": {
+          "mean": 0.5,
+          "sd": 0.2
+        },
+        "shape": {
+          "median": 2.0,
+          "log_sd": 0.6
+        },
+        "ratio": {
+          "median": 1.0,
+          "log_sd": 0.8
+        }
+      }
+    },
+    "design_prior": "moderate",
+    "draws_design": 32,
+    "draws_evaluation": 400,
+    "restarts": 3,
+    "iterations": 1000,
+    "meridian": {
+      "sampler": {
+        "n_chains": 4,
+        "n_adapt": 1000,
+        "n_burnin": 500,
+        "n_keep": 1000
+      }
+    }
+  },
+  "seed": 20261202,
+  "duration_seconds": 75.593,
+  "cpu_count": 2,
+  "python": "3.12.16",
+  "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.43",
+  "git_commit": "0cbace55dc2823510e93a514ca9bcf68479a1697",
+  "packages": {
+    "mmm-design": "0.0.1",
+    "numpy": "2.3.5",
+    "scipy": "1.18.1",
+    "jax": "0.12.1",
+    "arviz": "0.19.0",
+    "google-meridian": "2.2.1",
+    "tensorflow": "2.21.0"
+  }
+}
