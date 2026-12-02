@@ -1,0 +1,90 @@
+{
+  "created_utc": "2026-12-02T12:32:21+00:00",
+  "config": {
+    "seed": 20261210,
+    "design_config": "configs/bayes_design.yaml",
+    "calendars": [
+      "slow sinusoid",
+      "historical AR(1)",
+      "pseudo-Bayes, vague, penalty 0"
+    ],
+    "n_weeks": 104,
+    "x_bar": 10.0,
+    "contribution": 20.0,
+    "shape": 2.0,
+    "noise_sd": 5.0,
+    "grid": {
+      "alpha": [
+        0.3,
+        0.5,
+        0.7
+      ],
+      "ratio": [
+        0.5,
+        1.0,
+        2.0
+      ]
+    },
+    "nuisance": {
+      "trend": true,
+      "n_fourier": 2
+    },
+    "gamma": [
+      100.0,
+      10.0,
+      4.0,
+      3.0,
+      2.0,
+      1.0
+    ],
+    "replications": 40,
+    "numpyro": {
+      "prior": "moderate",
+      "nuts": {
+        "warmup": 500,
+        "samples": 500,
+        "chains": 2,
+        "target_accept": 0.95,
+        "max_tree_depth": 8
+      }
+    },
+    "pymc_marketing": {
+      "l_max": 12,
+      "sampler": {
+        "draws": 500,
+        "tune": 500,
+        "chains": 2,
+        "target_accept": 0.9
+      }
+    },
+    "meridian": {
+      "impressions_per_spend": 10.0,
+      "sampler": {
+        "n_chains": 2,
+        "n_adapt": 500,
+        "n_burnin": 200,
+        "n_keep": 500
+      }
+    }
+  },
+  "seed": 20261210,
+  "duration_seconds": 1480.966,
+  "cpu_count": 2,
+  "python": "3.12.16",
+  "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.43",
+  "git_commit": "1e359659311ba41b314032a770aa16bf58e476c7",
+  "packages": {
+    "mmm-design": "0.0.1",
+    "numpy": "2.3.5",
+    "scipy": "1.18.1",
+    "jax": "0.12.1",
+    "arviz": "0.19.0",
+    "google-meridian": "2.2.1",
+    "tensorflow": "2.21.0"
+  },
+  "extra": {
+    "shard": 7,
+    "n_shards": 10,
+    "library": "Meridian"
+  }
+}
