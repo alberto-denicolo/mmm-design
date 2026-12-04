@@ -1,0 +1,67 @@
+site_name: mmm-design
+site_description: Fisher information, identifiability and optimal spend calendars for marketing mix models
+repo_url: https://github.com/alberto-denicolo/mmm-design
+edit_uri: ""
+docs_dir: docs
+strict: true
+
+theme:
+  name: material
+  features:
+    - content.code.copy
+    - navigation.sections
+
+markdown_extensions:
+  - admonition
+  - pymdownx.highlight
+  - pymdownx.superfences
+  - pymdownx.snippets:
+      base_path: [.]
+      check_paths: true
+  - pymdownx.arithmatex:
+      generic: true
+  - toc:
+      permalink: true
+
+extra_javascript:
+  - https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js
+
+plugins:
+  - search
+  - mkdocstrings:
+      handlers:
+        python:
+          paths: [src]
+          options:
+            docstring_style: numpy
+            show_source: false
+            show_root_heading: true
+            members_order: source
+
+not_in_nav: |
+  literature/*
+  notes/*
+
+nav:
+  - Home: index.md
+  - Getting started: getting-started.md
+  - PyMC-Marketing and Meridian: libraries.md
+  - API reference: api.md
+  - Changelog: changelog.md
+  - Research notes:
+      - Log: log.md
+      - Finite calendars: methods/finite_calendars.md
+      - Several channels: methods/multichannel.md
+      - Price of information: methods/price_of_information.md
+      - Pseudo-Bayesian design: methods/pseudo_bayes_design.md
+      - Bayesian design: methods/bayes_design.md
+      - Bayes-optimal calendars: methods/bayes_optimal_calendars.md
+      - Laplace check: methods/laplace_check.md
+      - SBC, own model: methods/sbc_numpyro.md
+      - SBC, libraries: methods/sbc_libraries.md
+      - Coverage: methods/coverage.md
+      - Lift tests: methods/lift_tests.md
+      - Identifiability index: methods/identifiability_index.md
+      - Geo design: methods/geo_design.md
+      - Geo case study: methods/geo_case.md
+      - Environments: methods/environments.md

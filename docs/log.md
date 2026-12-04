@@ -116,3 +116,7 @@
   to its geo sample data for the spread of the region effects; best heavy-up
   allocation with amplitude caps against same-percentage and GeoX-like
   designs; 50-region benchmark checked in the hierarchical Hill model.
+- Library 0.1.0: public API in `mmm_design.api` (`fisher_information`,
+  `identifiability_index`, `optimal_flighting`, `price_of_information`,
+  `ChannelPrior`), MkDocs site, coverage 98% with a 90% floor in CI, release
+  workflow with PyPI trusted publishing.
