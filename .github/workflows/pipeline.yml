@@ -1,0 +1,49 @@
+name: Data pipeline
+
+# Rebuilds the warehouse from the raw CSVs with dbt on DuckDB, runs every
+# test, and commits the marts in results/pipeline (Parquet and CSV). The
+# DuckDB file itself is rebuilt each time and kept only as an artifact.
+on:
+  push:
+    branches: [main]
+    paths:
+      - "pipeline/**"
+      - "data/external/**"
+      - "envs/dbt/**"
+      - "src/mmm_design/api.py"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+        with:
+          python-version: "3.12"
+      - name: Install dbt environment
+        run: |
+          uv venv
+          uv pip install -r envs/dbt/requirements-lock.txt
+          uv pip install --no-deps -e .
+      - name: dbt build from scratch
+        run: |
+          rm -rf pipeline/target results/pipeline
+          mkdir -p results/pipeline
+          uv run --no-sync dbt build --project-dir pipeline --profiles-dir pipeline
+      - name: dbt docs
+        run: uv run --no-sync dbt docs generate --project-dir pipeline --profiles-dir pipeline
+      - uses: actions/upload-artifact@v4
+        with:
+          name: warehouse-and-docs
+          path: |
+            pipeline/target/mmm.duckdb
+            pipeline/target/index.html
+            pipeline/target/catalog.json
+            pipeline/target/manifest.json
+      - name: Commit marts
+        run: bash .github/scripts/commit-results.sh "Data pipeline marts"
