@@ -2,6 +2,12 @@
 #   docker run -p 8501:8501 IMAGE streamlit run service/ui.py --server.port 8501
 FROM python:3.12-slim
 
+# Links the image to the repository on GitHub, so that the workflow token may
+# publish it and the package page shows the repository.
+LABEL org.opencontainers.image.source="https://github.com/alberto-denicolo/mmm-design" \
+      org.opencontainers.image.description="mmm-design web service: API and Streamlit interface" \
+      org.opencontainers.image.licenses="MIT"
+
 ENV PYTHONDONTWRITEBYTECODE=1 \
     PYTHONUNBUFFERED=1 \
     PIP_NO_CACHE_DIR=1 \
