@@ -111,3 +111,15 @@ def test_region_information_is_quadratic_at_small_amplitude():
     assert np.isclose(info[1] / info[0], 4.0, rtol=1e-3)
     # saturation: doubling a large heavy-up gains less than four times
     assert 1.0 < info[3] / info[2] < 4.0
+
+
+def test_caps_are_respected_and_the_bound_holds():
+    rng = np.random.default_rng(7)
+    v = rng.uniform(0.5, 3.0, 8)
+    cost = np.ones(8)
+    tau, budget = 0.3, 30.0
+    upper = np.full(8, 3.0)  # below the knees sqrt(v) / tau
+    delta, value, bound = allocate_linear(budget, tau, v, cost, upper=upper, starts=5)
+    assert np.all(delta <= upper + 1e-9)
+    assert np.isclose(delta.sum(), min(budget, upper.sum()))
+    assert value <= bound * (1 + 1e-6)

@@ -51,14 +51,7 @@ def equal_split_design(budget, tau, v, n_regions):
     return delta
 
 
-def _envelope(delta, tau, v):
-    """Concave envelope of h on [0, inf): linear up to sqrt(v) / tau."""
-    knee = np.sqrt(v) / tau
-    lin = delta / (2 * tau * np.sqrt(v))
-    return np.where(delta <= knee, lin, delta**2 / (tau**2 * delta**2 + v))
-
-
-def envelope_bound(budget, tau, v, cost):
+def envelope_bound(budget, tau, v, cost, upper=None):
     """Upper bound on the precision gain under sum(cost * delta) <= budget.
 
     Maximises the sum of the concave envelopes of h_g, a concave problem
@@ -68,8 +61,10 @@ def envelope_bound(budget, tau, v, cost):
     """
     v = np.asarray(v, dtype=float)
     cost = np.asarray(cost, dtype=float)
-    knee = np.sqrt(v) / tau
-    slope = 1 / (2 * tau * np.sqrt(v) * cost)  # envelope gain per unit of budget
+    upper = np.full_like(v, np.inf) if upper is None else np.asarray(upper, dtype=float)
+    # with an amplitude cap below the knee the envelope is the chord to the cap
+    knee = np.minimum(np.sqrt(v) / tau, upper)
+    slope = knee / (tau**2 * knee**2 + v) / cost  # envelope gain per unit of budget
 
     def allocation(lam):
         # past the knee, solve h'(delta) / cost = lam
@@ -81,10 +76,16 @@ def envelope_bound(budget, tau, v, cost):
             def excess(d, g=g):
                 return 2 * v[g] * d / (tau**2 * d**2 + v[g]) ** 2 / cost[g] - lam
 
+            if excess(knee[g]) <= 0:
+                out[g] = knee[g]
+                continue
+            if np.isfinite(upper[g]) and excess(upper[g]) >= 0:
+                out[g] = upper[g]
+                continue
             hi = knee[g]
             while excess(hi) > 0:
                 hi *= 2
-            out[g] = brentq(excess, knee[g], hi) if excess(knee[g]) > 0 else knee[g]
+            out[g] = brentq(excess, knee[g], min(hi, upper[g]))
         return out
 
     lo, hi = 0.0, float(slope.max())
@@ -104,10 +105,13 @@ def envelope_bound(budget, tau, v, cost):
             add = min(left / cost[g], knee[g] - alloc[g])
             alloc[g] += add
             left -= add * cost[g]
-    return float(np.sum(_envelope(alloc, tau, v))), alloc
+    gain = np.where(
+        alloc <= knee, alloc * slope * cost, alloc**2 / (tau**2 * alloc**2 + v)
+    )
+    return float(np.sum(gain)), alloc
 
 
-def allocate_linear(budget, tau, v, cost, starts=20, seed=0):
+def allocate_linear(budget, tau, v, cost, upper=None, starts=20, seed=0):
     """Best amplitudes found under sum(cost * delta) = budget, with the bound.
 
     Tries, for every k, the k most efficient regions (efficiency
@@ -116,7 +120,11 @@ def allocate_linear(budget, tau, v, cost, starts=20, seed=0):
     """
     v = np.asarray(v, dtype=float)
     cost = np.asarray(cost, dtype=float)
+    upper = np.full_like(v, np.inf) if upper is None else np.asarray(upper, dtype=float)
     n = len(v)
+    budget = min(
+        budget, float(cost @ np.where(np.isfinite(upper), upper, budget / cost))
+    )
     order = np.argsort(cost * np.sqrt(v))
     rng = np.random.default_rng(seed)
     best_val, best = -np.inf, None
@@ -132,23 +140,39 @@ def allocate_linear(budget, tau, v, cost, starts=20, seed=0):
     for k in range(1, n + 1):
         d = np.zeros(n)
         d[order[:k]] = budget / k / cost[order[:k]]
-        candidates.append(d)
+        candidates.append(np.minimum(d, upper))
+    # the relaxed optimum of the envelope bound is feasible, and so is filling
+    # regions to their cap in order of envelope slope
+    _, relaxed = envelope_bound(budget, tau, v, cost, upper)
+    candidates.append(relaxed)
+    knee = np.minimum(np.sqrt(v) / tau, upper)
+    left, greedy = budget, np.zeros(n)
+    for g in np.argsort(-knee / (tau**2 * knee**2 + v) / cost):
+        greedy[g] = min(knee[g], left / cost[g])
+        left -= greedy[g] * cost[g]
+    if left > 1e-12 * budget:
+        for g in np.argsort(-knee / (tau**2 * knee**2 + v) / cost):
+            add = min(upper[g] - greedy[g], left / cost[g])
+            greedy[g] += add
+            left -= add * cost[g]
+    candidates.append(greedy)
     for _ in range(starts):
         w = rng.dirichlet(np.ones(n)) * (rng.random(n) < 0.5)
         if w.sum() == 0:
             continue
-        candidates.append(budget * w / w.sum() / cost)
+        candidates.append(np.minimum(budget * w / w.sum() / cost, upper))
+    bounds = [(0, None if not np.isfinite(u) else u) for u in upper]
     for d0 in candidates:
         res = minimize(
-            neg, d0, jac=grad, bounds=[(0, None)] * n, constraints=cons, method="SLSQP"
+            neg, d0, jac=grad, bounds=bounds, constraints=cons, method="SLSQP"
         )
-        d = np.clip(res.x, 0, None)
+        d = np.clip(res.x, 0, upper)
         if abs(cost @ d - budget) > 1e-6 * budget:
             continue
         val = precision_gain(d, tau, v)
         if val > best_val:
             best_val, best = val, d
-    bound, _ = envelope_bound(budget, tau, v, cost)
+    bound, _ = envelope_bound(budget, tau, v, cost, upper)
     return best, best_val, bound
 
 
