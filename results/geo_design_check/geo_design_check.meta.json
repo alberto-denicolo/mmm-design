@@ -1,0 +1,89 @@
+{
+  "created_utc": "2026-12-04T11:32:30+00:00",
+  "config": {
+    "seed": 20261203,
+    "n_regions": 20,
+    "n_weeks": 52,
+    "window": [
+      30,
+      38
+    ],
+    "x_bar": 10.0,
+    "noise_sd": 5.0,
+    "nuisance": {
+      "trend": true,
+      "n_fourier": 1
+    },
+    "priors": {
+      "known": {
+        "alpha": {
+          "mean": 0.5,
+          "sd": 0.005
+        },
+        "shape": {
+          "median": 2.0,
+          "log_sd": 0.005
+        },
+        "ratio": {
+          "median": 1.0,
+          "log_sd": 0.005
+        },
+        "contribution": {
+          "median": 20.0,
+          "log_sd": 0.3
+        }
+      },
+      "uncertain": {
+        "alpha": {
+          "mean": 0.5,
+          "sd": 0.12
+        },
+        "shape": {
+          "median": 2.0,
+          "log_sd": 0.3
+        },
+        "ratio": {
+          "median": 1.0,
+          "log_sd": 0.35
+        },
+        "contribution": {
+          "median": 20.0,
+          "log_sd": 0.3
+        }
+      }
+    },
+    "taus": [
+      0.05,
+      0.15,
+      0.4,
+      1.0
+    ],
+    "budget": 20.0,
+    "region_counts": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      8,
+      10,
+      12,
+      15,
+      20
+    ],
+    "draws": 64
+  },
+  "seed": 20261203,
+  "duration_seconds": 137.62,
+  "cpu_count": 2,
+  "python": "3.12.16",
+  "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.43",
+  "git_commit": "eab4fbc315951f4661683f6e433328986e0ad9a5",
+  "packages": {
+    "mmm-design": "0.0.1",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "jax": "0.12.1"
+  }
+}
