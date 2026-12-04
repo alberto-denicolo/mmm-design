@@ -123,3 +123,34 @@ def test_caps_are_respected_and_the_bound_holds():
     assert np.all(delta <= upper + 1e-9)
     assert np.isclose(delta.sum(), min(budget, upper.sum()))
     assert value <= bound * (1 + 1e-6)
+
+
+def test_hierarchical_laplace_learns_from_treated_regions():
+    import jax
+    import jax.numpy as jnp
+
+    from mmm_design.bayes import Prior
+    from mmm_design.geo_model import log_posterior_variances
+    from mmm_design.identifiability import nuisance_basis
+
+    n_weeks, n_regions = 40, 4
+    q = jnp.asarray(nuisance_basis(n_weeks, None, True, 0))
+    prior = Prior.from_moments(0.5, 0.005, (2.0, 0.005), (1.0, 0.005), (20.0, 0.3))
+    theta = jnp.concatenate(
+        [jnp.log(jnp.array([1.0, 2.0, 1.0, 20.0])), jnp.zeros(n_regions)]
+    )
+    window = jnp.zeros(n_weeks).at[20:28].set(1.0)
+    sizes, sigmas = jnp.ones(n_regions), jnp.full(n_regions, 5.0)
+    key = jax.random.PRNGKey(0)
+
+    def level_var(n_treated):
+        spend = jnp.full((n_regions, n_weeks), 10.0).at[:n_treated].add(10.0 * window)
+        out = log_posterior_variances(
+            theta, key, spend, 10.0, sizes, 0.2, q, sigmas, prior
+        )
+        return float(out[0])
+
+    none, some = level_var(0), level_var(2)
+    assert np.isfinite(none) and np.isfinite(some)
+    assert some < none
+    assert none <= np.log(0.3**2) + 1e-3

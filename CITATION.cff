@@ -6,6 +6,6 @@ authors:
   - family-names: "De Nicolò"
     given-names: "Alberto"
 license: MIT
-version: 0.0.1
-date-released: "2026-11-23"
+version: 0.1.0
+date-released: "2026-12-03"
 repository-code: "https://github.com/alberto-denicolo/mmm-design"

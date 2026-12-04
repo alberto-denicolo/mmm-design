@@ -16,3 +16,5 @@ results/**/*.nc
 results/**/*.zarr
 results/smoke/*.png
 mlruns/
+site/
+.coverage
