@@ -1,0 +1,89 @@
+name: Service
+
+# Tests the API and the Streamlit interface, builds the Docker image, starts
+# it and queries it. On main the image is also published to the GitHub
+# Container Registry as ghcr.io/<owner>/mmm-design.
+on:
+  push:
+    branches: [main]
+    paths:
+      - "service/**"
+      - "src/**"
+      - "envs/service/**"
+      - "Dockerfile"
+      - ".dockerignore"
+      - ".github/workflows/service.yml"
+  pull_request:
+    paths:
+      - "service/**"
+      - "Dockerfile"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  packages: write
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+        with:
+          python-version: "3.12"
+      - name: Install service environment
+        run: |
+          uv venv
+          uv pip install -r envs/service/requirements-lock.txt
+          uv pip install --no-deps -e .
+      - name: Tests of the API and the interface
+        run: uv run --no-sync pytest -q service/tests
+
+  image:
+    needs: test
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build
+        run: docker build -t mmm-design-service .
+      - name: Start the container and query it
+        run: |
+          docker run -d --name svc -p 8080:8080 mmm-design-service
+          for i in $(seq 1 30); do
+            curl -sf localhost:8080/health && break
+            sleep 2
+          done
+          curl -sf localhost:8080/health
+          python3 - <<'PY'
+          import json, math, urllib.request
+          n = 52
+          body = {
+              "spend": {
+                  "tv": [10 + 2 * math.sin(t) for t in range(n)],
+                  "search": [20.0 if t % 12 < 4 else 2.0 for t in range(n)],
+              }
+          }
+          req = urllib.request.Request(
+              "http://localhost:8080/index",
+              data=json.dumps(body).encode(),
+              headers={"Content-Type": "application/json"},
+          )
+          out = json.load(urllib.request.urlopen(req, timeout=600))
+          print(json.dumps({c["channel"]: round(c["index"], 2) for c in out["channels"]}))
+          assert len(out["channels"]) == 2
+          PY
+      - name: Logs
+        if: always()
+        run: docker logs svc || true
+      - name: Publish to the GitHub Container Registry
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        env:
+          OWNER: ${{ github.repository_owner }}
+          TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          image="ghcr.io/${OWNER,,}/mmm-design"
+          echo "$TOKEN" | docker login ghcr.io -u "$OWNER" --password-stdin
+          docker tag mmm-design-service "$image:latest"
+          docker tag mmm-design-service "$image:${GITHUB_SHA::7}"
+          docker push "$image:latest"
+          docker push "$image:${GITHUB_SHA::7}"
