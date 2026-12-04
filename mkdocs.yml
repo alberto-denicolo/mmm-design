@@ -47,6 +47,7 @@ nav:
   - Getting started: getting-started.md
   - PyMC-Marketing and Meridian: libraries.md
   - Data pipeline: pipeline.md
+  - Web service: service.md
   - API reference: api.md
   - Changelog: changelog.md
   - Research notes:

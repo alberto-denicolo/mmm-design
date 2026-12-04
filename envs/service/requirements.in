@@ -1,0 +1,12 @@
+# Web service: FastAPI API and Streamlit interface over mmm-design.
+fastapi
+uvicorn
+pydantic
+streamlit
+pandas
+jax
+scipy
+pyyaml
+# tests of the service
+pytest
+httpx

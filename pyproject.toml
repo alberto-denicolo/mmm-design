@@ -66,6 +66,9 @@ extend-exclude = ["notebooks"]
 [tool.ruff.lint]
 select = ["E", "F", "W", "I", "B", "UP", "NPY"]
 
+[tool.ruff.lint.isort]
+known-first-party = ["mmm_design", "service"]
+
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 addopts = "-ra"

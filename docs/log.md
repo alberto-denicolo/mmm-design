@@ -126,3 +126,8 @@
   index computed by mmm-design inside a dbt Python model; 44 nodes, every test
   passes, rebuilt from scratch in under a minute; marts exported to
   `results/pipeline/`.
+- Web service (`service/README.md`): FastAPI endpoints for the index, the
+  recommended calendar and the Fisher information, with input validation;
+  Streamlit interface on the same code; Docker image built, started and
+  queried by the Service workflow and published to the GitHub Container
+  Registry.
