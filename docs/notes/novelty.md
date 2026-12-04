@@ -186,3 +186,27 @@ about tau B / sqrt(v), one region below kappa = 1), the contrast with
 quadratic cost, the bound and certificate for heterogeneous regions, and the
 finding that in a Hill model with unknown shared shape the theory understates
 the number of regions.
+
+## PyMC-Marketing contribution (checked 2026-12-04)
+
+Searched the issues and pull requests of pymc-labs/pymc-marketing for
+identifiability, experimental design, Fisher information, spend variation,
+flighting and lift test duration.
+
+- Issue 2355 and pull request 2356 (open, not merged; review reports failing
+  tests): `ExperimentDesigner` ranks national lift tests (channel, spend
+  change, duration) from a fitted MMM by Bayesian assurance and a weighted
+  heuristic score; it reports an adstock ramp fraction; Fisher information is
+  listed for a later version. Complementary: it designs lift tests from a
+  posterior; our index judges the spend history before any fit, and the
+  capture fraction gives the ramp fraction in closed form.
+- Issue 2433 (open, no comments): use lift tests to constrain adstock, among
+  other ways by the decay of the lift after the test. Paper 2 now cites it
+  where it suggests the same.
+- Issue 996 (open): suggested spend actions that minimise parameter
+  uncertainty, framed as optimal experimental design, with the short-term
+  cost of unusual spend. This is what `optimal_flighting` and
+  `price_of_information` do in the Hill model.
+
+Decision: open a new issue for the identifiability diagnostic (not covered),
+linking 2355, 2433 and 996, and offer a notebook first.
