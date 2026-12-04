@@ -1,0 +1,35 @@
+version: 2
+
+models:
+  - name: int_spend
+    description: Weekly spend, one row per dataset, geo, week and channel. {{ doc('staging_models') }}
+    tests:
+      - unique_combination:
+          arguments:
+            columns: [dataset, geo, week, channel]
+    columns:
+      - name: spend
+        tests: [not_null, non_negative]
+      - name: dataset
+        tests:
+          - accepted_values:
+              arguments:
+                values: [pymc_marketing, robyn, meridian_national, meridian_geo]
+  - name: int_controls
+    description: Weekly controls, one row per dataset, geo, week and control.
+    tests:
+      - unique_combination:
+          arguments:
+            columns: [dataset, geo, week, control]
+    columns:
+      - name: value
+        tests: [not_null]
+  - name: int_sales
+    description: Weekly revenue per dataset and geo.
+    tests:
+      - unique_combination:
+          arguments:
+            columns: [dataset, geo, week]
+    columns:
+      - name: revenue
+        tests: [not_null, non_negative]

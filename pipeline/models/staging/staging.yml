@@ -1,0 +1,27 @@
+version: 2
+
+models:
+  - name: stg_pymc_marketing
+    description: PyMC-Marketing's weekly example (179 weeks, two channels).
+    columns:
+      - name: week
+        tests: [not_null, unique]
+  - name: stg_robyn
+    description: Robyn's simulated weekly data (208 weeks, five paid channels).
+    columns:
+      - name: week
+        tests: [not_null, unique]
+  - name: stg_meridian_national
+    description: Meridian's national example (156 weeks, four channels).
+    columns:
+      - name: week
+        tests: [not_null, unique]
+  - name: stg_meridian_geo
+    description: Meridian's geo example (20 regions, 156 weeks, four channels).
+    tests:
+      - unique_combination:
+          arguments:
+            columns: [geo, week]
+    columns:
+      - name: population
+        tests: [not_null, non_negative]

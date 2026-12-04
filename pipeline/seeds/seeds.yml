@@ -1,0 +1,8 @@
+version: 2
+
+seeds:
+  - name: datasets
+    description: Where each dataset comes from, at which commit, under which licence.
+    columns:
+      - name: dataset
+        tests: [not_null, unique]

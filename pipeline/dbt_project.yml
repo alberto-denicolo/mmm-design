@@ -1,0 +1,41 @@
+name: mmm_design_pipeline
+version: "0.1.0"
+config-version: 2
+profile: mmm_design
+
+# Run from the repository root (the output folder must exist):
+#   mkdir -p results/pipeline
+#   dbt build --project-dir pipeline --profiles-dir pipeline
+# Paths below are relative to the repository root.
+model-paths: ["models"]
+seed-paths: ["seeds"]
+test-paths: ["tests"]
+macro-paths: ["macros"]
+target-path: "target"
+clean-targets: ["target", "dbt_packages"]
+
+vars:
+  raw_dir: data/external
+  out_dir: results/pipeline
+  # identifiability index computed inside the pipeline (Python model)
+  index_draws_design: 16
+  index_draws_evaluation: 64
+  index_iterations: 100
+
+models:
+  mmm_design_pipeline:
+    staging:
+      +materialized: view
+    intermediate:
+      +materialized: table
+    marts:
+      +materialized: table
+      # every mart is also written to results/pipeline as Parquet and CSV
+      +post-hook:
+        - "copy (select * from {{ this }}) to '{{ var(\"out_dir\") }}/{{ this.name }}.parquet' (format parquet)"
+        - "copy (select * from {{ this }}) to '{{ var(\"out_dir\") }}/{{ this.name }}.csv' (header, delimiter ',')"
+
+seeds:
+  mmm_design_pipeline:
+    +column_types:
+      dataset: varchar

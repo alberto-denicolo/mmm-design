@@ -18,3 +18,8 @@ results/smoke/*.png
 mlruns/
 site/
 .coverage
+pipeline/target/
+pipeline/logs/
+pipeline/dbt_packages/
+logs/
+pipeline/.user.yml

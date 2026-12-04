@@ -1,0 +1,40 @@
+version: 2
+
+models:
+  - name: mart_channel_summary
+    description: Spend descriptors per dataset, geo and channel.
+    tests:
+      - unique_combination:
+          arguments:
+            columns: [dataset, geo, channel]
+    columns:
+      - name: mean_spend
+        tests: [not_null, non_negative]
+      - name: zero_share
+        tests: [not_null, non_negative]
+  - name: mart_dataset_summary
+    description: One row per dataset, with source, commit and licence.
+    columns:
+      - name: dataset
+        tests: [not_null, unique]
+  - name: mart_geo_spend
+    description: Regions of the geo dataset with population, revenue and spend per channel.
+    tests:
+      - unique_combination:
+          arguments:
+            columns: [geo, channel]
+  - name: mart_identifiability_index
+    description: >
+      Identifiability index of each channel of the national datasets, computed
+      with mmm_design.identifiability_index at reduced settings.
+    config:
+      index_draws_design: "{{ var('index_draws_design') }}"
+      index_draws_evaluation: "{{ var('index_draws_evaluation') }}"
+      index_iterations: "{{ var('index_iterations') }}"
+    tests:
+      - unique_combination:
+          arguments:
+            columns: [dataset, channel]
+    columns:
+      - name: index
+        tests: [not_null]

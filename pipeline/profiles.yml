@@ -1,0 +1,8 @@
+mmm_design:
+  target: local
+  outputs:
+    local:
+      type: duckdb
+      # the warehouse is rebuilt from the CSVs on every build; not committed
+      path: "{{ env_var('MMM_WAREHOUSE', 'pipeline/target/mmm.duckdb') }}"
+      threads: 4

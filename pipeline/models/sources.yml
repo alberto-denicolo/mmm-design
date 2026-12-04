@@ -1,0 +1,18 @@
+version: 2
+
+sources:
+  - name: raw
+    description: Example datasets of open-source MMM libraries, copied unchanged to data/external.
+    tables:
+      - name: pymc_marketing
+        meta:
+          external_location: "read_csv('{{ var('raw_dir') }}/pymc_marketing/mmm_example.csv', header = true)"
+      - name: robyn
+        meta:
+          external_location: "read_csv('{{ var('raw_dir') }}/robyn/dt_simulated_weekly.csv', header = true)"
+      - name: meridian_national
+        meta:
+          external_location: "read_csv('{{ var('raw_dir') }}/meridian/national_media.csv', header = true)"
+      - name: meridian_geo
+        meta:
+          external_location: "read_csv('{{ var('raw_dir') }}/meridian/geo_media.csv', header = true)"

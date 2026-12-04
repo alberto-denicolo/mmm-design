@@ -1,0 +1,5 @@
+dataset,label,source,commit,licence,frequency,geo_level
+pymc_marketing,PyMC-Marketing example,https://github.com/pymc-labs/pymc-marketing/blob/main/data/mmm_example.csv,947757989f9d60c7b241124433bd5855dcba6360,Apache-2.0,weekly,national
+robyn,Robyn simulated weekly,https://github.com/facebookexperimental/Robyn/blob/main/python/src/robyn/tutorials/resources/dt_simulated_weekly.csv,aab4226ed5e40196cdbd82ff7fbbff55e91e1f58,MIT,weekly,national
+meridian_national,Meridian national example,https://github.com/google/meridian/blob/main/meridian/data/simulated_data/csv/national_media.csv,5de7618819453e792b66bd746ac700d7ab96e485,Apache-2.0,weekly,national
+meridian_geo,Meridian geo example,https://github.com/google/meridian/blob/main/meridian/data/simulated_data/csv/geo_media.csv,5de7618819453e792b66bd746ac700d7ab96e485,Apache-2.0,weekly,geo

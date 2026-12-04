@@ -120,3 +120,9 @@
   `identifiability_index`, `optimal_flighting`, `price_of_information`,
   `ChannelPrior`), MkDocs site, coverage 98% with a 90% floor in CI, release
   workflow with PyPI trusted publishing.
+- Data pipeline (`pipeline/README.md`): dbt on DuckDB over the example
+  datasets of PyMC-Marketing, Robyn and Meridian; staging, long-format
+  intermediate tables, marts with spend descriptors and the identifiability
+  index computed by mmm-design inside a dbt Python model; 44 nodes, every test
+  passes, rebuilt from scratch in under a minute; marts exported to
+  `results/pipeline/`.

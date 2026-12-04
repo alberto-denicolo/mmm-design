@@ -1,0 +1,1 @@
+--8<-- "pipeline/README.md"

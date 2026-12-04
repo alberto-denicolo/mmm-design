@@ -1,0 +1,8 @@
+# dbt on DuckDB for the data pipeline in pipeline/; jax and pandas for the
+# Python model that computes the identifiability index with mmm-design.
+dbt-duckdb==1.11.1
+dbt-core==1.12.8
+jax
+scipy
+pyyaml
+pandas
