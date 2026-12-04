@@ -112,3 +112,7 @@
   hierarchical Hill model (`mmm_design.geo_model`): the theory holds when the
   shared shape is known, and understates the number of regions when it must
   be learnt too.
+- Geo case study (`docs/methods/geo_case.md`): Meridian's geo model fitted
+  to its geo sample data for the spread of the region effects; best heavy-up
+  allocation with amplitude caps against same-percentage and GeoX-like
+  designs; 50-region benchmark checked in the hierarchical Hill model.

@@ -1,0 +1,45 @@
+# Geo case study on Meridian's geo sample data (20 regions, 156 weeks, four
+# channels) and on a simulated benchmark with 50 regions.
+seed: 20261204
+data:
+  file: data/external/meridian/geo_media.csv
+  channels: [Channel0, Channel1, Channel2, Channel3]
+  controls: [competitor_activity_score_control, sentiment_score_control]
+  kpi: conversions
+  revenue_per_kpi: revenue_per_conversion
+meridian:                     # scripts/geo_case_fit.py, meridian environment
+  sampler: {n_chains: 4, n_adapt: 1000, n_burnin: 500, n_keep: 1000}
+design:                       # scripts/geo_case_study.py, core environment
+  channel: Channel1
+  weeks: 6                    # length of the heavy-up
+  cooldown: 2                 # weeks measured after it
+  budget_share: [0.25, 0.5, 1.0]     # extra spend as a share of the channel's spend over the test
+  nuisance: {trend: true, n_fourier: 2}
+  max_increase: 2.0           # a region's spend may at most triple during the test
+  figure_share: 0.5           # budget share used in the figure and the table
+  geox_share: 0.5             # GeoX-like comparison: share of regions treated, stratified by size
+  geox_draws: 200
+benchmark:
+  n_regions: 50
+  size_log_sd: 1.0            # region sizes log-normal, as populations
+  x_bar: 10.0                 # weekly spend of a median region
+  noise_sd: 5.0               # weekly noise sd of a median region
+  noise_size_power: 0.5       # noise sd grows like size^0.5
+  n_hist: 52
+  budget_share: 0.10
+  alpha: 0.5
+  mroi: 2.0                   # long-run marginal ROAS of the Hill model below at its centre
+  prior_sd: 0.3               # current sd of the log effect of a typical region
+  taus: [0.05, 0.25, 0.5]
+  hill_draws: 32
+  hill_priors:                # shared parameters in the Hill-model check
+    known:
+      alpha: {mean: 0.5, sd: 0.005}
+      shape: {median: 2.0, log_sd: 0.005}
+      ratio: {median: 1.0, log_sd: 0.005}
+      contribution: {median: 20.0, log_sd: 0.3}
+    uncertain:
+      alpha: {mean: 0.5, sd: 0.12}
+      shape: {median: 2.0, log_sd: 0.3}
+      ratio: {median: 1.0, log_sd: 0.35}
+      contribution: {median: 20.0, log_sd: 0.3}
