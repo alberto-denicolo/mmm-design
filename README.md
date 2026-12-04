@@ -18,7 +18,7 @@ pip install "mmm-design[jax]"
 import mmm_design as md
 
 # spend: a DataFrame with one column per channel, one row per week
-md.identifiability_index(spend).to_frame()        # history vs best calendar
+md.identifiability_index(spend).to_frame()  # history vs best calendar
 md.fisher_information(spend, alpha=0.5, shape=2, ratio=1).roas_relative_sd
 md.optimal_flighting(52, prior=md.MODERATE_PRIOR).calendar
 md.price_of_information(0.45, 104, 0.5, 2.0, 1.0, contribution=20, noise_sd=5)
