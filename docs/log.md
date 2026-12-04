@@ -106,3 +106,9 @@
   model; free of effect sizes and noise. Computed on the example datasets of
   PyMC-Marketing, Robyn and Meridian (copied to `data/external/`), and
   compared with Meridian's channel calibration score on the same data.
+- Geo experiments (`docs/methods/geo_design.md`): conjugate theory of how
+  many regions a heavy-up or go-dark should use when region effects are
+  pooled (`mmm_design.geo`), with proofs drafted in paper 3; check in a
+  hierarchical Hill model (`mmm_design.geo_model`): the theory holds when the
+  shared shape is known, and understates the number of regions when it must
+  be learnt too.

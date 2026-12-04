@@ -149,3 +149,40 @@ Second pass on 2026-11-24.
 ## References
 
 All entries are in `docs/literature/refs.bib`, with links.
+
+## Paper 3: geo experiments for hierarchical MMMs (checked 2026-12-02)
+
+Question: with a fixed experimental budget, in which regions and by how much
+should spend vary when region effects are partially pooled?
+
+- Meridian GeoX (Ye, Sinn, Li, Jiao 2026; design methodology page): stratified
+  random assignment of regions to treatment and control (k-means strata),
+  candidate designs ranked by minimum detectable effect and budget,
+  counterfactuals by TBR, synthetic control or synthetic DiD; results turned
+  into Meridian priors. The documentation does not describe how the number of
+  treated regions or the size of the spend change is chosen, and the design
+  does not model pooling across regions.
+- Google geo experiments (Vaver and Koehler 2011; Wang and Vaver 2017, TBR);
+  Trimmed Match design (Chen, Longfils, Remy, arXiv 2105.07060); Supergeo
+  design (arXiv 2301.12044): matching and power for a single lift, no
+  hierarchy.
+- Owen and Launay (arXiv 1612.00503): multibrand geo experiments, pooling
+  across brands, designs where brands share regions. Closest in spirit; the
+  pooling is across brands, not a design of amplitudes across regions.
+- Wang and Koehler (2017): geo-level hierarchical MMM, no design.
+- Random coefficient regression design (Prus and Schwabe; Gladitz and Pilz
+  1982 via Prus): designs for population or individual parameters, where the
+  design is the covariate values of each individual, not a budget split.
+- Cluster-randomised trials (Raudenbush 1997): optimal cluster size balances
+  within- and between-cluster variance against per-cluster and per-unit
+  costs. Our amplitude rule (sampling variance per region = tau^2) is the
+  same balance, reached without a fixed cost because information is
+  quadratic in the spend change.
+- Sigmoidal programming (Udell and Boyd 2014): hard in general.
+
+Decision: partly known. The balance principle is classical; what is new is
+the threshold structure from quadratic information and linear cost (count
+about tau B / sqrt(v), one region below kappa = 1), the contrast with
+quadratic cost, the bound and certificate for heterogeneous regions, and the
+finding that in a Hill model with unknown shared shape the theory understates
+the number of regions.

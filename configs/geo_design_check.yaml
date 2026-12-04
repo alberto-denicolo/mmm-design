@@ -1,0 +1,26 @@
+# Allocation of a heavy-up budget across identical regions in the hierarchical
+# Hill model, against the conjugate Gaussian theory (mmm_design.geo).
+seed: 20261203
+n_regions: 20
+n_weeks: 52
+window: [30, 38]          # weeks of extra spend, end excluded
+x_bar: 10.0
+noise_sd: 5.0
+nuisance: {trend: true, n_fourier: 1}
+# Shared parameters: known (very tight prior) or uncertain (moderate prior).
+# The contribution prior is the prior of the effect level mu in both.
+priors:
+  known:
+    alpha: {mean: 0.5, sd: 0.005}
+    shape: {median: 2.0, log_sd: 0.005}
+    ratio: {median: 1.0, log_sd: 0.005}
+    contribution: {median: 20.0, log_sd: 0.3}
+  uncertain:
+    alpha: {mean: 0.5, sd: 0.12}
+    shape: {median: 2.0, log_sd: 0.3}
+    ratio: {median: 1.0, log_sd: 0.35}
+    contribution: {median: 20.0, log_sd: 0.3}
+taus: [0.05, 0.15, 0.4, 1.0]      # sd of the log region effects
+budget: 20.0                      # sum over regions of the extra weekly spend
+region_counts: [1, 2, 3, 4, 5, 6, 8, 10, 12, 15, 20]
+draws: 64
