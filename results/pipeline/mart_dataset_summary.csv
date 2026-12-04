@@ -1,0 +1,5 @@
+dataset,label,geos,weeks,first_week,last_week,channels,controls,mean_weekly_revenue,licence,source,commit
+meridian_geo,Meridian geo example,20,156,2021-01-25,2024-01-15,4,2,365600.85736318893,Apache-2.0,https://github.com/google/meridian/blob/main/meridian/data/simulated_data/csv/geo_media.csv,5de7618819453e792b66bd746ac700d7ab96e485
+meridian_national,Meridian national example,1,156,2021-01-25,2024-01-15,4,2,7311485.420018378,Apache-2.0,https://github.com/google/meridian/blob/main/meridian/data/simulated_data/csv/national_media.csv,5de7618819453e792b66bd746ac700d7ab96e485
+pymc_marketing,PyMC-Marketing example,1,179,2018-04-02,2021-08-30,2,2,5284.9475758979415,Apache-2.0,https://github.com/pymc-labs/pymc-marketing/blob/main/data/mmm_example.csv,947757989f9d60c7b241124433bd5855dcba6360
+robyn,Robyn simulated weekly,1,208,2015-11-23,2019-11-11,5,4,1822142.7724358966,MIT,https://github.com/facebookexperimental/Robyn/blob/main/python/src/robyn/tutorials/resources/dt_simulated_weekly.csv,aab4226ed5e40196cdbd82ff7fbbff55e91e1f58
