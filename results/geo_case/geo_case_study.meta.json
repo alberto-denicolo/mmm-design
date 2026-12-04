@@ -1,0 +1,115 @@
+{
+  "created_utc": "2026-12-04T11:48:21+00:00",
+  "config": {
+    "seed": 20261204,
+    "data": {
+      "file": "data/external/meridian/geo_media.csv",
+      "channels": [
+        "Channel0",
+        "Channel1",
+        "Channel2",
+        "Channel3"
+      ],
+      "controls": [
+        "competitor_activity_score_control",
+        "sentiment_score_control"
+      ],
+      "kpi": "conversions",
+      "revenue_per_kpi": "revenue_per_conversion"
+    },
+    "meridian": {
+      "sampler": {
+        "n_chains": 4,
+        "n_adapt": 1000,
+        "n_burnin": 500,
+        "n_keep": 1000
+      }
+    },
+    "design": {
+      "channel": "Channel1",
+      "weeks": 6,
+      "cooldown": 2,
+      "budget_share": [
+        0.25,
+        0.5,
+        1.0
+      ],
+      "nuisance": {
+        "trend": true,
+        "n_fourier": 2
+      },
+      "max_increase": 2.0,
+      "figure_share": 0.5,
+      "geox_share": 0.5,
+      "geox_draws": 200
+    },
+    "benchmark": {
+      "n_regions": 50,
+      "size_log_sd": 1.0,
+      "x_bar": 10.0,
+      "noise_sd": 5.0,
+      "noise_size_power": 0.5,
+      "n_hist": 52,
+      "budget_share": 0.1,
+      "alpha": 0.5,
+      "mroi": 2.0,
+      "prior_sd": 0.3,
+      "taus": [
+        0.05,
+        0.25,
+        0.5
+      ],
+      "hill_draws": 32,
+      "hill_priors": {
+        "known": {
+          "alpha": {
+            "mean": 0.5,
+            "sd": 0.005
+          },
+          "shape": {
+            "median": 2.0,
+            "log_sd": 0.005
+          },
+          "ratio": {
+            "median": 1.0,
+            "log_sd": 0.005
+          },
+          "contribution": {
+            "median": 20.0,
+            "log_sd": 0.3
+          }
+        },
+        "uncertain": {
+          "alpha": {
+            "mean": 0.5,
+            "sd": 0.12
+          },
+          "shape": {
+            "median": 2.0,
+            "log_sd": 0.3
+          },
+          "ratio": {
+            "median": 1.0,
+            "log_sd": 0.35
+          },
+          "contribution": {
+            "median": 20.0,
+            "log_sd": 0.3
+          }
+        }
+      }
+    }
+  },
+  "seed": 20261204,
+  "duration_seconds": 124.916,
+  "cpu_count": 2,
+  "python": "3.12.16",
+  "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.43",
+  "git_commit": "fcc57687793978ffe20da3798495272d859da1e8",
+  "packages": {
+    "mmm-design": "0.0.1",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "jax": "0.12.1"
+  }
+}
