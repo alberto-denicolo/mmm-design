@@ -161,15 +161,32 @@ def fisher_information(
 
     Parameters
     ----------
-    spend : array of shape (T,) or (T, C), or a DataFrame with one column per
-        channel (for instance ``mmm.X[mmm.channel_columns]`` of a
-        PyMC-Marketing model).
-    alpha, shape, ratio : carryover, Hill shape and operating point (mean
-        adstock over half-saturation), scalars or one per channel.
-    contribution : weekly sales due to each channel at its mean spend.
-    noise_sd : standard deviation of weekly sales noise.
-    controls : optional (T, k) regressors profiled out with the trend and
-        ``n_fourier`` Fourier pairs of period 52.
+    spend : array_like or DataFrame
+        Weekly spend, shape (T,) for one channel or (T, C), or a DataFrame
+        with one column per channel, such as ``X[mmm.channel_columns]`` of a
+        PyMC-Marketing model.
+    alpha : float or array_like
+        Carryover of geometric adstock, one value or one per channel.
+    shape : float or array_like
+        Hill exponent, one value or one per channel.
+    ratio : float or array_like
+        Mean adstock over the half-saturation point; 1 means the channel runs
+        at half its saturation level.
+    contribution : float or array_like, default 1.0
+        Weekly sales due to each channel at its mean spend.
+    noise_sd : float, default 1.0
+        Standard deviation of weekly sales noise.
+    controls : array_like or DataFrame, optional
+        Regressors of shape (T, k) profiled out with the other nuisance terms.
+    trend : bool, default True
+        Profile out a linear trend.
+    n_fourier : int, default 2
+        Number of Fourier pairs of period 52 weeks to profile out.
+
+    Returns
+    -------
+    InformationResult
+        Information matrix and Cramer-Rao relative sd of each marginal ROAS.
     """
     import jax
     import jax.numpy as jnp
@@ -290,9 +307,46 @@ def optimal_flighting(
 
     Minimises the prior mean of the log Cramer-Rao relative variance of the
     channel's long-run marginal ROAS over calendars with mean 1 and spend
-    between 0 and ``spend_cap`` times the mean. Other channels, if given in
-    ``other_spend`` (T, C - 1), are kept as they are. ``contribution`` and
-    ``noise_sd`` only shift ``expected_log_variance``, not the calendar.
+    between 0 and ``spend_cap`` times the mean.
+
+    Parameters
+    ----------
+    n_weeks : int
+        Length of the calendar.
+    prior : ChannelPrior, default MODERATE_PRIOR
+        Prior of the channel's carryover, shape and operating point; use
+        ``ChannelPrior.point`` for a local design.
+    spend_cap : float, default 2.0
+        Largest weekly spend as a multiple of the mean.
+    controls : array_like or DataFrame, optional
+        Regressors of shape (T, k) profiled out with the other nuisance terms.
+    trend : bool, default True
+        Profile out a linear trend.
+    n_fourier : int, default 2
+        Number of Fourier pairs of period 52 weeks to profile out.
+    other_spend : array_like or DataFrame, optional
+        Spend of the other channels, shape (T, C - 1), kept as it is.
+    other_priors : list of ChannelPrior, optional
+        Priors of the other channels; the moderate prior by default.
+    contribution : float, default 1.0
+        Weekly sales due to the channel at its mean spend.
+    noise_sd : float, default 1.0
+        Standard deviation of weekly sales noise.
+    draws : int, default 32
+        Prior draws averaged in the criterion.
+    iterations : int, default 300
+        Iterations of projected gradient from each start.
+    restarts : int, default 3
+        Random starts besides a slow sine wave.
+    seed : int, default 0
+        Seed of the prior draws and the random starts.
+
+    Returns
+    -------
+    FlightingResult
+        The calendar, as multiples of mean spend, and the criterion there.
+        ``contribution`` and ``noise_sd`` shift the criterion, not the
+        calendar.
     """
     import jax.numpy as jnp
 
@@ -330,12 +384,44 @@ def identifiability_index(
     """How much less informative each channel's history is than the best calendar.
 
     For channel c the index is exp(E log V_c(history) - E log V_c(best)),
-    where V_c is the Cramer-Rao relative variance of the long-run marginal
+    where V_c is the Cramer-Rao relative variance of its long-run marginal
     ROAS and the best calendar of channel c has the same mean and spend
     between 0 and max(``spend_cap_min``, historical max / mean), the other
-    channels kept at their history. Expectations are over the prior, on fresh
-    draws for the evaluation. The index does not depend on effect sizes or
-    noise. ``sd_ratio`` is its square root.
+    channels kept at their history. The index does not depend on effect
+    sizes or noise.
+
+    Parameters
+    ----------
+    spend : array_like or DataFrame
+        Weekly spend, shape (T,) for one channel or (T, C), or a DataFrame
+        with one column per channel, such as ``X[mmm.channel_columns]`` of a
+        PyMC-Marketing model.
+    priors : ChannelPrior or list of ChannelPrior, default MODERATE_PRIOR
+        One prior for all channels or one per channel.
+    controls : array_like or DataFrame, optional
+        Regressors of shape (T, k) profiled out with the other nuisance terms.
+    trend : bool, default True
+        Profile out a linear trend.
+    n_fourier : int, default 2
+        Number of Fourier pairs of period 52 weeks to profile out.
+    spend_cap_min : float, default 2.0
+        Smallest spend cap, as a multiple of mean spend, of the best calendar.
+    draws_design : int, default 32
+        Prior draws used to find the best calendar.
+    draws_evaluation : int, default 200
+        Fresh prior draws used to evaluate the index.
+    iterations : int, default 300
+        Iterations of projected gradient from each start.
+    restarts : int, default 3
+        Random starts besides the history itself.
+    seed : int, default 0
+        Seed of the prior draws and the random starts.
+
+    Returns
+    -------
+    IndexResult
+        Index and its square root (``sd_ratio``) per channel, and the best
+        calendars.
     """
     import jax.numpy as jnp
 
@@ -379,13 +465,50 @@ def price_of_information(
 ):
     """Weekly revenue lost by the cheapest sinusoidal calendar reaching a target.
 
-    The calendar is 1 + a sin(2 pi t / period) times mean spend, with the
-    period the length of the window unless given (the slowest admissible
-    variation, which the linear theory finds optimal), and the amplitude a is
-    the smallest that brings the Cramer-Rao relative sd of the marginal ROAS
-    down to ``target_relative_sd``. The revenue loss counts carryover past
-    the window and is a fraction of the channel's weekly contribution; it is
-    negative where the channel sits on the convex part of its curve.
+    The calendar is 1 + a sin(2 pi t / period) times mean spend, and the
+    amplitude a is the smallest that brings the Cramer-Rao relative sd of the
+    marginal ROAS down to the target.
+
+    Parameters
+    ----------
+    target_relative_sd : float
+        Target sd of the marginal ROAS over its value.
+    n_weeks : int
+        Length of the calendar.
+    alpha : float
+        Carryover of geometric adstock.
+    shape : float
+        Hill exponent.
+    ratio : float
+        Mean adstock over the half-saturation point.
+    contribution : float
+        Weekly sales due to the channel at its mean spend.
+    noise_sd : float
+        Standard deviation of weekly sales noise.
+    controls : array_like or DataFrame, optional
+        Regressors of shape (T, k) profiled out with the other nuisance terms.
+    trend : bool, default True
+        Profile out a linear trend.
+    n_fourier : int, default 2
+        Number of Fourier pairs of period 52 weeks to profile out.
+    period : float, optional
+        Period of the sine wave in weeks; the length of the window by default,
+        the slowest admissible variation, which the linear theory finds
+        optimal.
+    tail_weeks : int, default 52
+        Weeks after the window over which carryover is counted in the loss.
+
+    Returns
+    -------
+    PriceResult
+        Amplitude, weekly revenue loss as a fraction of the channel's weekly
+        contribution (negative where the channel sits on the convex part of
+        its curve), the relative sd reached and the calendar.
+
+    Raises
+    ------
+    ValueError
+        If the target cannot be reached with amplitudes up to 1.
     """
     import jax.numpy as jnp
 
