@@ -26,5 +26,5 @@ jobs:
         run: |
           uv run --no-sync ruff check .
           uv run --no-sync ruff format --check .
-      - name: Pytest
-        run: uv run --no-sync pytest
+      - name: Pytest with coverage (fails below 90%)
+        run: uv run --no-sync pytest --cov --cov-report=term-missing
